@@ -1,4 +1,4 @@
-﻿name: CleanCall checks
+name: CleanCall checks
 on:
   pull_request:
   push:
@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint
       - name: Validate database schema
@@ -26,5 +26,7 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: HTTP integration tests
+        run: npm run test:http -w @cleancall/api
       - name: Build API and dashboard
         run: npm run build
