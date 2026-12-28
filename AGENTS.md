@@ -40,3 +40,6 @@ README.md and the documents under docs/. Use the actual repository state as trut
 Customer searches postcode -> chooses cleaner -> requests booking -> cleaner accepts/declines voluntarily -> customer pays using approved payment flow -> work is delivered -> parties confirm/review or dispute -> platform records commission and provider payouts. Never skip the approval and payments safety gates.
 
 Keep README and project docs in sync when decisions are finalized.
+
+## Autonomous feature delivery
+Owner reviews every feature before integration. Follow docs/AUTONOMOUS_DEVELOPMENT.md. Feature PRs target develop; release PRs promote develop to main. Agents must never merge or push directly to either integration branch. Autonomous runs require a configured schedule and execution budget; the earlier five-hour development approval is not an unlimited recurring budget.
