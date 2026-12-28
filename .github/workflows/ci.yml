@@ -1,0 +1,30 @@
+name: CleanCall checks
+on:
+  pull_request:
+  push:
+    branches: [main, "feat/**", "fix/**"]
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://cleancall:cleancall_dev_only@localhost:5432/cleancall?schema=public
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Validate database schema
+        run: npm run db:validate
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build API and dashboard
+        run: npm run build
