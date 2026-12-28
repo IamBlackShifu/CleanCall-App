@@ -1,49 +1,42 @@
-# CleanCall
+# CleanCall — UK cleaning marketplace
 
-**CleanCall** is a planned UK cleaning-services marketplace connecting households and business customers with independent cleaners.
+**Status: Milestone 1 engineering foundation (demo only).** This repository now includes source code for a mobile preview, operator dashboard, test-mode API, shared contracts and a proposed PostgreSQL schema. There is no functioning booking or payment product yet.
 
-> **Status:** Discovery / product-definition stage. The repository contains planning and AI-development instructions, **not yet a functioning application**. Nothing here should be treated as a statement that compliance checks or payments are already implemented.
+CleanCall aims to connect customers with independent UK cleaners. Cleaners choose their own prices, availability and which bookings to accept; customers select a cleaner. The product intends to act as an intermediary, subject to UK employment, consumer, tax, payment and privacy review.
 
-## Product vision
+## Architecture
 
-Customers find independent cleaners by UK postcode and availability, review profiles and independently set rates, request bookings, pay securely, and review completed work. Cleaners manage their own rates, coverage, availability, requests, and payouts. Operators handle vetting, disputes and refunds from a restricted web dashboard.
-
-The platform is an intermediary. It must not auto-allocate cleaners, set cleaner prices, penalise declined jobs, or dictate work methods. Business and legal details must be reviewed with qualified UK advisers before launch.
-
-## Source of truth
-
-The initial requirements are derived from the *UK Cleaning Marketplace — Concept Overview* provided by the project sponsors in December 2026. The concept is a **draft**, not a signed-off specification.
-
-| File | Use |
+| Path | Purpose |
 | --- | --- |
-| [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md) | Vision, people, journeys, MVP boundaries and assumptions |
-| [docs/TECHNICAL_BLUEPRINT.md](docs/TECHNICAL_BLUEPRINT.md) | Proposed architecture, data model, security and integrations |
-| [docs/IMPLEMENTATION_ROADMAP.md](docs/IMPLEMENTATION_ROADMAP.md) | Phased development plan and definition of done |
-| [docs/PROMPT_FACTORY.md](docs/PROMPT_FACTORY.md) | Meta-prompt to generate/refine a detailed execution prompt |
-| [docs/MASTER_BUILD_PROMPT.md](docs/MASTER_BUILD_PROMPT.md) | Ready-to-use implementation instructions for a coding agent |
-| [AGENTS.md](AGENTS.md) | Standing guardrails for all AI agents/contributors |
+| apps/mobile | Expo React Native app, customer discovery preview and cleaner introduction |
+| apps/admin | Next.js operator dashboard, synthetic example profiles |
+| apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
+| packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
+| packages/database | PostgreSQL/Prisma profile schema and initial migration |
+| docs | Scope, roadmap, architecture, implementation prompts, decisions and local setup |
 
-## Suggested stack (decision pending ADR)
+The M1 API uses ONLY synthetic sample data; the database schema is not connected to the API. Neither the dashboard nor the mobile preview handles real user registration, vetting or payments.
 
-- **Apps:** Expo + React Native + TypeScript (customer and cleaner experiences)
-- **Admin:** Next.js + TypeScript
-- **API:** NestJS + TypeScript
-- **Data:** PostgreSQL + Prisma
-- **Payments:** Stripe Connect, subject to UK payments/merchant-of-record analysis
-- **Messaging/geo:** pluggable SMS/email and UK postcode/geocoding providers
+**Local setup:** [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md)
 
-Prefer clear boundaries and a modular monolith over speculative microservices.
+## Quick start (Node.js 22+)
 
-## Delivery principles
+1. Run npm install, then npm run build:contracts.
+2. Run npm run dev:api in terminal 1.
+3. Run npm run dev:admin in terminal 2; visit http://localhost:3000.
+4. Run npm run dev:mobile in terminal 3 for the Expo client. See docs for LAN and Android simulator configuration.
+5. Run npm run lint, npm run typecheck and npm test.
 
-1. Agree the launch city/segment and sign off an MVP scope.
-2. Keep work on feature branches and review PRs before merging.
-3. Build vertical slices with tests, documentation, and repeatable local setup.
-4. Never commit credentials, live customer data, ID documents or commercial partnership terms.
-5. Use sandbox/test credentials until legal, privacy, payment and security readiness reviews are complete.
+Optional PostgreSQL: docker compose up -d postgres and follow the database steps in docs/LOCAL_DEVELOPMENT.md.
 
-## Start here
+## Project governance
 
-Give an AI coding agent [docs/MASTER_BUILD_PROMPT.md](docs/MASTER_BUILD_PROMPT.md) together with this repository. To generate a new task-specific agent prompt first, use [docs/PROMPT_FACTORY.md](docs/PROMPT_FACTORY.md).
+- [Product brief](docs/PRODUCT_BRIEF.md)
+- [Technical blueprint](docs/TECHNICAL_BLUEPRINT.md)
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Decision log](docs/DECISION_LOG.md)
+- [Master build prompt](docs/MASTER_BUILD_PROMPT.md)
+- [Prompt factory](docs/PROMPT_FACTORY.md)
+- [Agent instructions](AGENTS.md)
 
-**Repository:** https://github.com/IamBlackShifu/CleanCall-App
+**Important:** The draft source concept is not a signed specification. UK legal approval, payments design, authentication, security review, and production release are later milestone gates. This repository is currently public: never commit credentials, real identity documents or partnership terms.

@@ -1,0 +1,30 @@
+{
+  "name": "cleancall",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CleanCall marketplace — engineering foundation (demo-only)",
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {
+    "dev:api": "npm run dev -w @cleancall/api",
+    "dev:admin": "npm run dev -w @cleancall/admin",
+    "dev:mobile": "npm run start -w @cleancall/mobile",
+    "build:contracts": "npm run build -w @cleancall/contracts",
+    "build": "npm run build:contracts && npm run build -w @cleancall/api && npm run build -w @cleancall/admin",
+    "typecheck": "npm run build:contracts && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:contracts && npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "db:validate": "npm run validate -w @cleancall/database",
+    "db:migrate": "npm run migrate:dev -w @cleancall/database",
+    "db:generate": "npm run generate -w @cleancall/database",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "eslint": "^9.30.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.35.0",
+    "tsx": "^4.20.0"
+  }
+}

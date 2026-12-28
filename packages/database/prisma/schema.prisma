@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum UserRole {
+  CUSTOMER
+  CLEANER
+  ADMIN
+}
+enum VettingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  NEEDS_INFORMATION
+}
+model User {
+  id              String          @id @default(cuid())
+  email           String          @unique
+  role            UserRole
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  customerProfile CustomerProfile?
+  cleanerProfile  CleanerProfile?
+}
+model CustomerProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName String?
+  createdAt DateTime @default(now())
+}
+model CleanerProfile {
+  id              String        @id @default(cuid())
+  userId          String        @unique
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName     String
+  hourlyRatePence Int
+  vettingStatus   VettingStatus @default(PENDING)
+  serviceAreas    ServiceArea[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@index([vettingStatus])
+}
+model ServiceArea {
+  id               String         @id @default(cuid())
+  cleanerProfileId String
+  outwardCode      String
+  cleanerProfile   CleanerProfile @relation(fields: [cleanerProfileId], references: [id], onDelete: Cascade)
+  @@unique([cleanerProfileId, outwardCode])
+  @@index([outwardCode])
+}

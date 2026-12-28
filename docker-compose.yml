@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: cleancall
+      POSTGRES_PASSWORD: cleancall_dev_only
+      POSTGRES_DB: cleancall
+    volumes:
+      - cleancall_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cleancall -d cleancall"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  cleancall_postgres:
