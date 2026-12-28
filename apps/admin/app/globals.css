@@ -2,3 +2,5 @@
 
 /* Consistent outline icons inherit the label colour. */
 .nav-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.brand-mark svg{width:26px;height:26px}.feature-symbol svg{width:40px;height:40px}.nav-item{min-height:44px}.search-label input{min-height:44px}.muted{line-height:1.6}
+
+.skip-link{position:fixed;top:8px;left:8px;transform:translateY(-150%);z-index:100;background:#fff;color:#102d4e;padding:12px 18px;border:2px solid #08777b;border-radius:8px}.skip-link:focus{transform:translateY(0)}.directory-status{padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#526879;font-size:12px}.directory-status button{min-height:44px;border:1px solid #08777b;border-radius:8px;background:white;color:#08777b;padding:8px 12px}.navigation button:focus-visible{outline-color:#83ddd2}
