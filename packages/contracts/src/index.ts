@@ -30,7 +30,7 @@ export function parseUkPostcode(value?: string): string | undefined {
   if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?(?: [0-9][A-Z]{2}|[0-9][A-Z]{2})?$/.test(trimmed)) {
     throw new Error('Enter a valid UK postcode or outward code (for example E1 or SW1A 1AA).');
   }
-  return trimmed.match(/^[A-Z]{1,2}[0-9][A-Z0-9]?/)?.[0];
+  return trimmed.replace(/ ?[0-9][A-Z]{2}$/, '');
 }
 
 export function searchDemoCleaners(postcode?: string): CleanerSearchResponse {
