@@ -1,4 +1,4 @@
-# CleanCall â€” Local development (M1 preview)
+# CleanCall — Local development (M1 preview)
 
 This is a demo-only engineering baseline, NOT a bookable or payment-enabled service.
 
@@ -9,7 +9,7 @@ This is a demo-only engineering baseline, NOT a bookable or payment-enabled serv
 
 ## Installation
 1. Clone the repository and check out feature branch feat/m1-engineering-foundation.
-2. Run: npm install
+2. Run: npm ci
 3. Run: npm run build:contracts
 4. Terminal A: npm run dev:api (http://localhost:4000/health).
 5. Terminal B: npm run dev:admin (http://localhost:3000).
@@ -34,10 +34,11 @@ The migration is a future-identity scaffold only. The demo directory does NOT re
 - npm run lint
 - npm run typecheck
 - npm test
+- npm run test:http -w @cleancall/api
 - npm run build
 - npm run db:validate (requires DATABASE_URL)
 
-Dependencies require network access the first time. CI is configured but must be checked in GitHub before declaring success. Generate and commit a reviewed package-lock.json during engineering QA.
+Dependencies require network access the first time. CI is configured but must be checked in GitHub before declaring success. A lockfile is committed; CI uses npm ci.
 
 ## Known exclusions
 No authentication, identity/right-to-work/DBS verification, booking, Stripe payments, refunds, admin authorisation or real customer data. Do not deploy an unprotected admin dashboard to the public internet.

@@ -29,3 +29,10 @@ test('currency uses integer pence and rejects invalid amounts', () => {
   assert.throws(() => formatGbp(22.5), /integer pence/);
   assert.throws(() => formatGbp(-100), /integer pence/);
 });
+
+test('compact complete postcodes preserve the correct outward code', () => {
+  assert.equal(parseUkPostcode('E16AN'), 'E1');
+  assert.equal(parseUkPostcode('SW1A1AA'), 'SW1A');
+  assert.equal(parseUkPostcode('E14'), 'E14');
+  assert.deepEqual(searchDemoCleaners('E16AN'), searchDemoCleaners('E1 6AN'));
+});
