@@ -4,7 +4,7 @@ Work is on feat/foundation-validation, draft PR #2 into develop. Nothing merged 
 
 Completed: compact postcode fix, navy/teal styling and outline dashboard icons, owner-review workflow, dependency lockfile, npm ci CI installation, real HTTP integration test covering health/search/bad input/404, Next route type generation before typechecking.
 
-Executed validation: npm install completed; npm test passed (8 tests); npm run lint passed after converting the HTTP test to ESM; npm run typecheck passed; npm run db:validate passed; npm run build passed (contracts/API/admin); npm run test:http -w @cleancall/api passed (1 integration test); npm ci --ignore-scripts --no-audit --no-fund --dry-run passed. Typecheck is being rerun after adding explicit Next type generation. No device/browser visual QA or database migration execution.
+Executed validation: npm install completed; npm test passed (8 tests); npm run lint passed after converting the HTTP test to ESM; npm run typecheck passed; npm run db:validate passed; npm run build passed (contracts/API/admin); npm run test:http -w @cleancall/api passed (1 integration test); npm ci --ignore-scripts --no-audit --no-fund --dry-run passed. Admin typecheck also passed after adding explicit Next type generation. No device/browser visual QA or database migration execution.
 
 npm audit --omit=dev reported 10 advisories (7 high, 3 moderate), involving Expo/Prisma and transitive packages. Do not force-update frameworks: investigate compatible fixes and rerun checks in a separate feature. M1 is not launch-ready.
 
