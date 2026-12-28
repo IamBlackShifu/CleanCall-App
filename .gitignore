@@ -1,0 +1,41 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+
+# Dependencies / generated
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+.next/
+.expo/
+.turbo/
+*.tsbuildinfo
+*.log
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Mobile release artifacts
+*.apk
+*.aab
+*.ipa
+android/.gradle/
+ios/Pods/
+
+# Test and database local state
+.playwright/
+playwright-report/
+test-results/
+*.sqlite
+*.db
