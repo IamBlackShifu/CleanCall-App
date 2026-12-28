@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { Icon } from './Icon';
 import type { CleanerSearchResponse } from '@cleancall/contracts';
 
 type Props = { initialData: CleanerSearchResponse | null; error: string | null };
@@ -20,13 +21,13 @@ export function OperatorDashboard({ initialData, error }: Props) {
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Operator navigation">
-        <div className="brand"><span className="brand-mark">C<span>.</span></span><span>CleanCall<small>Operator Console</small></span></div>
+        <div className="brand"><span className="brand-mark"><Icon name="sparkle" /></span><span>CleanCall<small>Operator Console</small></span></div>
         <div className="workspace-tag">WORKSPACE <strong>Development</strong></div>
         <p className="nav-label">OPERATIONS</p>
         <nav className="navigation" aria-label="Primary navigation">
-          {navigation.map((name, index) =>
+          {navigation.map((name) =>
             <button type="button" key={name} onClick={() => setSection(name)} aria-current={section === name ? 'page' : undefined} className={section === name ? 'nav-item active' : 'nav-item'}>
-              <span aria-hidden="true" className="nav-icon">{['◫', '♧', '▤', '◈', '◎', '⚙'][index]}</span>{name}
+              <span className="nav-icon"><Icon name={name} /></span>{name}
               {name !== 'Overview' && name !== 'Cleaners' && <span className="soon" aria-label="Not yet implemented">SOON</span>}
             </button>
           )}

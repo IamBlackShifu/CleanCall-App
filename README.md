@@ -40,3 +40,5 @@ Optional PostgreSQL: docker compose up -d postgres and follow the database steps
 - [Agent instructions](AGENTS.md)
 
 **Important:** The draft source concept is not a signed specification. UK legal approval, payments design, authentication, security review, and production release are later milestone gates. This repository is currently public: never commit credentials, real identity documents or partnership terms.
+
+Visual direction: [Design guide](docs/VISUAL_DESIGN.md). Navy, teal and clean white surfaces support domestic and commercial cleaning previews.
