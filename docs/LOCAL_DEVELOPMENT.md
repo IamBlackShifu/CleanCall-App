@@ -47,3 +47,5 @@ No authentication, identity/right-to-work/DBS verification, booking, Stripe paym
 The API binds to 127.0.0.1 by default. For physical phone or Android emulator testing, explicitly set HOST=0.0.0.0 in the API process on a trusted network. CORS is not authentication. Do not expose this demo publicly. NODE_ENV=production is rejected by the demo API; build validation does not require production API startup.
 
 PORT must be an integer from 1 through 65535. ADMIN_ORIGIN must be an HTTP(S) origin without credentials, paths, queries or fragments. Configuration is validated before opening the listener. Set variables in the process environment; .env.example is a template, not automatically loaded by the API.
+
+Mobile search reliability tests run with npm test (or npm run test -w @cleancall/mobile). Searches time out after eight seconds and can be retried; see docs/MOBILE_SEARCH.md for device QA.
