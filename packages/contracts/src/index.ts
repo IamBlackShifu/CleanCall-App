@@ -43,3 +43,26 @@ export function formatGbp(pence: number): string {
   if (!Number.isSafeInteger(pence) || pence < 0) throw new Error('Amount must be nonnegative integer pence.');
   return new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(pence / 100);
 }
+
+/** Decode untrusted demo JSON into the exact public fields clients can render. */
+export function parseCleanerSearchResponse(value: unknown): CleanerSearchResponse {
+  const invalid = () => new Error('The API returned an unexpected response.');
+  const isObject = (item: unknown): item is Record<string, unknown> =>
+    typeof item === 'object' && item !== null && !Array.isArray(item);
+  const isText = (item: unknown): item is string => typeof item === 'string' && item.trim().length > 0;
+  if (!isObject(value) || value.demo !== true || !Array.isArray(value.data) ||
+      !Number.isSafeInteger(value.count) || value.count !== value.data.length) throw invalid();
+  const ids = new Set<string>();
+  const data = value.data.map((item: unknown): CleanerSummary => {
+    if (!isObject(item) || !isText(item.id) || !isText(item.displayName) || !isText(item.headline) ||
+        item.demoOnly !== true || !Array.isArray(item.serviceAreas) || item.serviceAreas.length === 0 ||
+        !item.serviceAreas.every(isText) || typeof item.hourlyRatePence !== 'number' ||
+        !Number.isSafeInteger(item.hourlyRatePence) || item.hourlyRatePence < 0 || ids.has(item.id)) throw invalid();
+    ids.add(item.id);
+    return {
+      id: item.id, displayName: item.displayName, headline: item.headline,
+      serviceAreas: [...item.serviceAreas], hourlyRatePence: item.hourlyRatePence, demoOnly: true
+    };
+  });
+  return { demo: true, count: data.length, data };
+}

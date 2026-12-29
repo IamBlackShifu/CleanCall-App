@@ -12,7 +12,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import type { CleanerSummary, CleanerSearchResponse } from '@cleancall/contracts';
+import { parseCleanerSearchResponse, type CleanerSummary } from '@cleancall/contracts';
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
@@ -31,14 +31,11 @@ export default function App() {
     try {
       const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
       const result = await fetch(url);
-      const data = (await result.json()) as CleanerSearchResponse | { message?: string };
+      const data: unknown = await result.json();
       if (!result.ok) {
-        throw new Error('message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
+        throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
       }
-      if (!('demo' in data) || data.demo !== true || !('data' in data) || !Array.isArray(data.data)) {
-        throw new Error('The API returned an unexpected response.');
-      }
-      setCleaners(data.data);
+      setCleaners(parseCleanerSearchResponse(data).data);
     } catch (reason) {
       setCleaners([]);
       setError(reason instanceof Error ? reason.message : 'Could not connect to the demo API.');
