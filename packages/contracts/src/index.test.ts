@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatGbp, parseUkPostcode, searchDemoCleaners } from './index';
+import { InvalidPostcodeError, formatGbp, parseUkPostcode, searchDemoCleaners } from './index';
 
 test('postcode input trims, uppercases and extracts UK outward code', () => {
   assert.equal(parseUkPostcode(' sw1a 1aa '), 'SW1A');
@@ -35,4 +35,13 @@ test('compact complete postcodes preserve the correct outward code', () => {
   assert.equal(parseUkPostcode('SW1A1AA'), 'SW1A');
   assert.equal(parseUkPostcode('E14'), 'E14');
   assert.deepEqual(searchDemoCleaners('E16AN'), searchDemoCleaners('E1 6AN'));
+});
+
+
+test('non-string and oversized postcode values produce a safe validation error', () => {
+  for (const input of [null, 123, true, ['E1', 'E2'], { area: 'E1' }, 'E'.repeat(33)]) {
+    assert.throws(() => parseUkPostcode(input), InvalidPostcodeError);
+  }
+  assert.equal(parseUkPostcode(undefined), undefined);
+  assert.equal(parseUkPostcode('   '), undefined);
 });

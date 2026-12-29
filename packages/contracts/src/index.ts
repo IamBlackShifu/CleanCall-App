@@ -23,17 +23,27 @@ export const DEMO_CLEANERS: readonly CleanerSummary[] = [
   { id: 'demo-03', displayName: 'Sam K.', headline: 'Flexible deep cleaning and regular visits', serviceAreas: ['E1', 'E3', 'E14'], hourlyRatePence: 2200, demoOnly: true }
 ];
 
-export function parseUkPostcode(value?: string): string | undefined {
+export class InvalidPostcodeError extends Error {
+  constructor() {
+    super('Enter a valid UK postcode or outward code (for example E1 or SW1A 1AA).');
+    this.name = 'InvalidPostcodeError';
+  }
+}
+
+export function parseUkPostcode(value?: unknown): string | undefined {
+  if (value !== undefined && (typeof value !== 'string' || value.length > 32)) {
+    throw new InvalidPostcodeError();
+  }
   const trimmed = value?.trim().toUpperCase().replace(/\s+/g, ' ');
   if (!trimmed) return undefined;
   // MVP demo accepts UK outward codes and complete postcodes; geography matching is stubbed.
   if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?(?: [0-9][A-Z]{2}|[0-9][A-Z]{2})?$/.test(trimmed)) {
-    throw new Error('Enter a valid UK postcode or outward code (for example E1 or SW1A 1AA).');
+    throw new InvalidPostcodeError();
   }
   return trimmed.replace(/ ?[0-9][A-Z]{2}$/, '');
 }
 
-export function searchDemoCleaners(postcode?: string): CleanerSearchResponse {
+export function searchDemoCleaners(postcode?: unknown): CleanerSearchResponse {
   const outward = parseUkPostcode(postcode);
   const data = outward ? DEMO_CLEANERS.filter((cleaner) => cleaner.serviceAreas.includes(outward)) : [...DEMO_CLEANERS];
   return { demo: true, count: data.length, data };
