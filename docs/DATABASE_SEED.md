@@ -27,3 +27,5 @@ Guard checks reject production mode, nonlocal hosts, other databases/schemas and
 2026-12-29: npm test passed (16 tests including 3 database tests); initial lint passed. Local Docker daemon was unavailable when checked. Docker Desktop was subsequently started, but pulling PostgreSQL and local integration testing are blocked pending owner relocation of its existing C-drive disk to D:. No database migration or seed was run locally. CI integration is configured, not yet verified. Final schema/client checks are recorded in the PR.
 
 Final local checks: npm run lint, npm run db:validate, npm run db:generate and git diff --check passed. PostgreSQL integration remains pending.
+
+Update: owner authorised existing Docker storage. PostgreSQL ran in disposable container cleancall-seed-smoke-55432 on loopback port 55432 because another project owns 5432. migrate:deploy and test:integration both passed against the dedicated cleancall_demo schema (two users, pending cleaner, two unique areas after two seed runs). No other project's database was touched.
