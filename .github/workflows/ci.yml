@@ -30,3 +30,31 @@ jobs:
         run: npm run test:http -w @cleancall/api
       - name: Build API and dashboard
         run: npm run build
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cleancall
+          POSTGRES_PASSWORD: cleancall_dev_only
+          POSTGRES_DB: cleancall
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cleancall -d cleancall"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://cleancall:cleancall_dev_only@localhost:5432/cleancall?schema=cleancall_demo
+      CLEANCALL_SEED_DEMO: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run db:generate
+      - run: npm run migrate:deploy -w @cleancall/database
+      - run: npm run test:integration -w @cleancall/database
