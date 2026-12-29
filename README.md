@@ -9,7 +9,7 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 | Path | Purpose |
 | --- | --- |
 | apps/mobile | Expo React Native app, customer discovery preview and cleaner introduction |
-| apps/admin | Next.js operator dashboard, synthetic example profiles |
+| apps/admin | Next.js operator dashboard, synthetic example profiles with expandable read-only details |
 | apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
 | packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |

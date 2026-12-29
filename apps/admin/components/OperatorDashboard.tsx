@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
+import { CleanerProfileDetails } from './CleanerProfileDetails';
 import type { CleanerSearchResponse } from '@cleancall/contracts';
 
 type Props = { initialData: CleanerSearchResponse | null; error: string | null };
@@ -55,7 +56,7 @@ export function OperatorDashboard({ initialData, error }: Props) {
               <section className="table-card" aria-labelledby="sample-cleaners-title">
                 <div className="card-head"><div><p className="eyebrow">SAMPLE DIRECTORY</p><h2 id="sample-cleaners-title">Cleaner profiles</h2><p>Fictional data served by the CleanCall API.</p></div><label className="search-label">Filter profiles<input type="search" placeholder="Name, area, service…" value={filter} onChange={(event) => setFilter(event.target.value)} /></label></div>
                 <div className="directory-status"><span role="status">{visible.length} of {cleaners.length} sample profiles shown</span>{filter && <button type="button" onClick={() => setFilter('')}>Clear filter</button>}</div>
-                <div className="table-scroll"><table><thead><tr><th scope="col">PROFILE</th><th scope="col">COVERAGE</th><th scope="col">HOURLY RATE</th><th scope="col">STATUS</th></tr></thead><tbody>{visible.map((cleaner) => <tr key={cleaner.id}><td><div className="profile-cell"><span className="initial">{cleaner.displayName[0]}</span><div><strong>{cleaner.displayName}</strong><small>{cleaner.headline}</small></div></div></td><td>{cleaner.serviceAreas.join(', ')}</td><td><strong>£{(cleaner.hourlyRatePence / 100).toFixed(2)}</strong></td><td><span className="sample-pill">Sample only</span></td></tr>)}{visible.length === 0 && <tr><td colSpan={4} className="empty">No sample profiles match this filter.</td></tr>}</tbody></table></div>
+                <div className="table-scroll"><table><thead><tr><th scope="col">PROFILE</th><th scope="col">COVERAGE</th><th scope="col">HOURLY RATE</th><th scope="col">STATUS</th></tr></thead><tbody>{visible.map((cleaner) => <tr key={cleaner.id}><td><div className="profile-cell"><span className="initial">{cleaner.displayName[0]}</span><div><CleanerProfileDetails cleaner={cleaner} /><small>{cleaner.headline}</small></div></div></td><td>{cleaner.serviceAreas.join(', ')}</td><td><strong>£{(cleaner.hourlyRatePence / 100).toFixed(2)}</strong></td><td><span className="sample-pill">Sample only</span></td></tr>)}{visible.length === 0 && <tr><td colSpan={4} className="empty">No sample profiles match this filter.</td></tr>}</tbody></table></div>
               </section>
             </>
           ) : <section className="empty-feature"><div className="feature-symbol">◈</div><h2>{section} is planned for a later milestone</h2><p>We are building the engineering foundation first. No live financial, customer or verification records exist here.</p><button type="button" onClick={() => setSection('Overview')}>Back to overview</button></section>}
