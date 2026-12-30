@@ -15,7 +15,9 @@ async function main() {
     ['adaptive-monochrome', 1024, 576, false, '#ffffff'],
     ['splash-mark', 512, 448, false, colours.aqua]
   ] as const) {
-    await sharp(Buffer.from(svg(size, extent, background, stroke))).png().toFile(`apps/mobile/assets/${name}.png`);
+    const render = sharp(Buffer.from(svg(size, extent, background, stroke)));
+    if (background) render.removeAlpha();
+    await render.png().toFile(`apps/mobile/assets/${name}.png`);
   }
   await writeFile('apps/admin/app/icon.svg', svg(64, 44, true));
   console.log('Generated app, adaptive, splash and dashboard icon assets.');
