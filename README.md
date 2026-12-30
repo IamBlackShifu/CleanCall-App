@@ -46,3 +46,5 @@ Visual direction: [Design guide](docs/VISUAL_DESIGN.md). Navy, teal and clean wh
 Development workflow: feature branches -> owner-reviewed PRs into develop -> owner-reviewed release PR into main. See [Autonomous development](docs/AUTONOMOUS_DEVELOPMENT.md).
 
 Demo clients validate response shapes before rendering; see [response validation](docs/RESPONSE_VALIDATION.md).
+
+Current implementation, verification and next milestones: [Development status](docs/DEVELOPMENT_STATUS.md).

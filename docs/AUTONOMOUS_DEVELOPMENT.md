@@ -23,4 +23,6 @@ Protect develop and main against direct pushes and deletion; require PR review a
 
 ## Setup status
 
-Local develop created from local main, preserving unreviewed feature commits on their feature branch. CI includes develop. Scheduling is pending cadence/runtime selection and an executor with repository access. No scheduled agent or remote branch protection has been activated by this document.
+Daily development is configured for 06:00 Africa/Harare, with a one-hour instruction budget. A one-off cloud readiness check passed clone/install/baseline tests. Authenticated shell push remains unproven; use the available GitHub connector where appropriate. Branch protections and an independent review identity remain outstanding. See DEVELOPMENT_STATUS.md for the current handoff.
+
+The owner's 30 December 2026 instruction authorizes merging the existing feature backlog into develop after verification. This exception does not authorize future autonomous merges, releases to main or deployment.
