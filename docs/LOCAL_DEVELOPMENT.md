@@ -1,4 +1,4 @@
-# CleanCall — Local development (M1 preview)
+# CleanCall â€” Local development (M1 preview)
 
 This is a demo-only engineering baseline, NOT a bookable or payment-enabled service.
 
@@ -48,8 +48,5 @@ The API binds to 127.0.0.1 by default. For physical phone or Android emulator te
 
 PORT must be an integer from 1 through 65535. ADMIN_ORIGIN must be an HTTP(S) origin without credentials, paths, queries or fragments. Configuration is validated before opening the listener. Set variables in the process environment; .env.example is a template, not automatically loaded by the API.
 
-<<<<<<< HEAD
 Demo search query contract: only the optional postcode parameter is accepted. Repeated/structured values, unknown parameter names and values over 32 characters return HTTP 400. See docs/API_VALIDATION.md.
-=======
 Mobile search reliability tests run with npm test (or npm run test -w @cleancall/mobile). Searches time out after eight seconds and can be retried; see docs/MOBILE_SEARCH.md for device QA.
->>>>>>> origin/fix/mobile-search-lifecycle

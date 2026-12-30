@@ -13,7 +13,7 @@ import {
   View
 } from 'react-native';
 import { createSearchRunner, type SearchState } from './src/search-runner';
-import type { CleanerSearchResponse } from '@cleancall/contracts';
+import { parseCleanerSearchResponse } from '@cleancall/contracts';
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
@@ -25,12 +25,9 @@ export default function App() {
   const runner = useMemo(() => createSearchRunner(async (query, signal) => {
     const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
     const response = await fetch(url, { signal });
-    const data = await response.json() as CleanerSearchResponse | { message?: string } | null;
-    if (!response.ok) throw new Error(data && 'message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
-    if (!data || !('demo' in data) || data.demo !== true || !('data' in data) || !Array.isArray(data.data)) {
-      throw new Error('The API returned an unexpected response.');
-    }
-    return data.data;
+    const data: unknown = await response.json();
+    if (!response.ok) throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
+    return parseCleanerSearchResponse(data).data;
   }, setSearchState), []);
 
   async function search(query: string): Promise<void> {
