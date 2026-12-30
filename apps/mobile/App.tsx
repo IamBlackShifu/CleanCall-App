@@ -19,8 +19,8 @@ import { parseCleanerSearchResponse } from '@cleancall/contracts';
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
 
-export default function App() {
-  const [mode, setMode] = useState<Mode>('customer');
+export default function App({ initialMode = 'customer', onExit }: { initialMode?: Mode; onExit?: () => void } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [postcode, setPostcode] = useState('');
   const [{ cleaners, busy, error }, setSearchState] = useState<SearchState>({ cleaners: [], busy: false, error: null });
   const runner = useMemo(() => createSearchRunner(async (query, signal) => {
@@ -90,6 +90,7 @@ export default function App() {
           <OnboardingPreview />
         )}
         <Text style={styles.footer}>CleanCall · Private development preview · UK marketplace concept</Text>
+        {onExit && <TouchableOpacity accessibilityRole="button" onPress={onExit} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#08777b', fontWeight: '800' }}>Return to welcome</Text></TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );
