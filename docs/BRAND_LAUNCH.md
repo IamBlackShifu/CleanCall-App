@@ -40,3 +40,7 @@ Screenshots show synthetic data only. Expo developer controls may be visible; th
 Native build note: the first Gradle 9 attempt failed during toolchain resolution with IBM_SEMERU because React Native's pinned Foojay 0.5.0 cannot provision on Gradle 9. An existing JDK 17 was located and selected for the retry; no framework or Gradle-plugin dependency was patched. An earlier build was cancelled to refresh the source snapshot when develop advanced. See https://github.com/reactwg/react-native-releases/issues/1349 for the upstream compatibility report. Native build completion is recorded separately; prebuild/config success is not release verification.
 
 Production Android JavaScript export passed after integration (Hermes bundle and static splash asset). Native asset checks confirm 1024x1024 app/adaptive icons and a 512x512 splash mark; the app icon is RGB/opaque while adaptive and splash layers preserve transparency. This does not substitute for installing and testing the native APK.
+
+## Native verification checkpoint
+
+The JDK 17 retry passed toolchain configuration, installed the required NDK 27.1.12297006 using the SDK's existing accepted licence, and reached native compilation. It then failed in Ninja/CMake because generated react-native-svg/expo-modules-core paths in the nested worktree exceed Windows' 260-character limit. No APK was produced. Verification is continuing in a separate short checkout on drive D with its own dependencies; the original worktree and other projects remain intact.

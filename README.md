@@ -1,6 +1,6 @@
 # CleanCall — UK cleaning marketplace
 
-**Status: Milestone 1 engineering foundation (demo only).** This repository now includes source code for a mobile preview, operator dashboard, test-mode API, shared contracts and a proposed PostgreSQL schema. There is no functioning booking or payment product yet.
+**Status: Engineering foundation and M2 interface previews (synthetic demo only).** This repository now includes source code for a mobile preview, operator dashboard, test-mode API, shared contracts and a proposed PostgreSQL schema. There is no functioning booking or payment product yet.
 
 CleanCall aims to connect customers with independent UK cleaners. Cleaners choose their own prices, availability and which bookings to accept; customers select a cleaner. The product intends to act as an intermediary, subject to UK employment, consumer, tax, payment and privacy review.
 
@@ -8,9 +8,10 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 
 | Path | Purpose |
 | --- | --- |
-| apps/mobile | Expo React Native app, customer discovery and session-only cleaner onboarding rehearsal |
+| apps/mobile | Expo React Native app, welcome/account previews, discovery and session-only cleaner onboarding |
 | apps/admin | Next.js operator dashboard, synthetic example profiles with expandable read-only details |
 | apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
+| packages/design | Shared cleaning icon paths, brand colours and reproducible launch assets |
 | packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |
 | docs | Scope, roadmap, architecture, implementation prompts, decisions and local setup |

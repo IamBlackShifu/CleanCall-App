@@ -1,46 +1,52 @@
-# Development status - 30 December 2026
+# CleanCall development status - 30 December 2026
 
-## Integration checkpoint
+## Where we are
 
-The owner explicitly authorized integration of all existing features into develop on 30 December. The integration branch combines PRs #5-#9 plus the Expo SDK 55 dependency alignment, preserving their commit ancestry. This is a one-off authorization; future features still require owner review. Main and deployment remain separate gates. Check the integration PR for the final remote merge result.
+Engineering foundation and M2 interface previews are implemented with synthetic data. This is not an authenticated or bookable marketplace. The API still serves fictional discovery fixtures; the PostgreSQL schema/seed is not connected to live profile editing.
 
-## Implemented (synthetic demo only)
+Reviewed develop is db5ceb5, including the previous foundation backlog, cleaner onboarding PR #11 and welcome/account preview PR #12. PR #14 (feat/cleaning-brand-launch) incorporates that base and adds the shared cleaning identity and native launch assets. It remains for owner review; this agent has not merged it, released to main or deployed.
 
-- Mobile discovery, postcode filtering and independent-cleaner introduction.
-- Navy/teal corporate and domestic cleaning visual direction, dashboard skeleton, outline icons and expandable sample profile details.
-- API health/search endpoints, strict query validation, safe internal errors and HTTP integration checks.
-- Runtime response validation in both clients; mobile cancellation, stale-response protection, timeout and retry.
-- Prisma profile schema, initial migration, guarded local synthetic seed and repeat-seed PostgreSQL CI test. API discovery still uses fixtures, not database records.
-- Expo SDK 55 compatibility alignment (React Native 0.83.10); baseline Android USB smoke demonstrated discovery on 29 December. Post-update phone QA remains pending.
-- CI lint, typechecks, tests, API/dashboard build and database job.
+## Done
 
-## Validation executed on combined code
+| Area | Implemented behaviour |
+| --- | --- |
+| Foundation | Mobile/admin/API workspaces, shared contracts, lint/typechecks/tests/build CI and safe local runtime defaults |
+| Discovery | Postcode-filtered synthetic cleaners, strict query and response validation, cancellation/timeout/retry |
+| Admin | Navy/teal dashboard skeleton, directory/filtering and expandable sample profiles |
+| Database | Prisma schema, initial migration, guarded synthetic seed and repeat-seed PostgreSQL CI |
+| Mobile journey | Welcome, fictional login/signup, guest access, role previews and session-only onboarding with cleaner-set rates/areas |
+| Visual slice, PR #14 | Shared cleaning icons across all current screens, C/sparkle mark, app/adaptive icons, native splash configuration, development composition preview and corrected Back routing |
+| Review evidence | Ten current browser/Android screenshots in docs/screenshots; screenshot capture is now part of AGENTS.md |
+| Safety records | Preliminary threat model, privacy/DPIA checklist, explicit synthetic-only and verification/payment gates |
 
-26 unit tests passed (API 7, mobile 4, contracts 12, database 3). Lint, all workspace typechecks, HTTP integration test, contracts/API/admin production builds, Prisma validation/generation, local migration deploy and PostgreSQL repeat-seed integration test passed. No pending local migrations. Browser visual QA and the updated Android build have not been verified at this checkpoint.
+## Verification actually completed
 
-## Pending, in priority order
+- Integrated lint, workspace typechecks and all 37 unit tests passed.
+- GitHub quality and PostgreSQL database checks passed on PR #14's code/asset head 14e0837.
+- Contracts/API/admin production builds passed; production Android JavaScript/Hermes export passed.
+- Expo native configuration introspection and isolated Android prebuild passed.
+- All four image assets passed dimension/alpha checks; the main app icon is opaque.
+- Physical Android Expo Go: welcome -> cleaner sample signup -> onboarding; login and guest -> customer discovery; launch preview Back -> workspace Back -> welcome passed.
+- Browser: navigation, profile expansion, verification placeholder, icons with labels and no page overflow at 1440x1100 and 390x844 passed.
 
-1. M2: identity/provider decision, secure authentication and recovery, server-enforced roles, customer profile and cleaner onboarding with cleaner-controlled rates/areas. Mock onboarding may be rehearsed without collecting personal data.
-2. M2: database-backed profiles, availability, mock vetting queue, evidence-aware status transitions and audited admin access. Unapproved real cleaners must never enter discovery.
-3. M3: customer-selected booking requests, voluntary accept/decline, concurrency-safe availability, UK timezone handling and controlled messaging.
-4. M4: approved test payment flow, connected accounts, immutable price/commission ledger, signed idempotent webhooks, refunds and reconciliation.
-5. M5: operational booking/dispute tooling and two-way reviews without automatic sanctions.
-6. M6: privacy/retention/DPIA and threat-model review, dependency remediation, accessibility/device QA, backup recovery and pilot approval.
+## Current verification blocker
 
-Legal/worker-status, consumer protection, insurance and payment funds-flow decisions remain unapproved. No real vetting, bookings or payments are active. Last dependency audit reported 10 advisories (7 high, 3 moderate); this is historical, not a fresh audit of the integrated lockfile.
+No native release APK or release-launch screenshot has been produced yet. The first native attempt hit React Native/Foojay's Gradle 9 IBM_SEMERU toolchain error. Selecting an existing JDK 17 resolved that stage. The next attempt reached native C++ compilation but failed on Windows/Ninja paths longer than 260 characters in the nested worktree. A clean, short-path checkout on drive D is being used for the next attempt. No framework dependencies were patched to hide either failure. The splash screenshot is a labelled composition preview, not native launch evidence.
 
-## Cloud handoff
+See BRAND_LAUNCH.md for screenshots and build details. iOS launch, multiple launcher masks, TalkBack and large-font checks remain pending.
 
-Daily development is configured for 06:00 Africa/Harare with a one-hour instruction budget. The one-off cloud readiness check passed repository clone, dependency installation and baseline tests; this does not prove unattended authenticated Git push. Normal runs create draft feature PRs into develop and must not merge. Remote branch protections were last observed unconfigured; independent review identity is also outstanding. Read this file and actual open PRs at each run; do not repeat completed foundation work.
+## Still to do, in delivery order
 
-Live schedule check on 30 December: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
+1. Finish native Android launch verification and owner review of PR #14; handle any review findings before integration.
+2. Identity and server permissions: choose/document the auth adapter, secure login/recovery, customer/cleaner/admin roles and ownership tests. Current login/signup screens confer no authority.
+3. Persisted profiles and mock vetting: connect the database, protect edits, add an audited admin review queue, and exclude unapproved cleaners from real discovery. Preserve cleaner-controlled rates, areas and availability.
+4. Bookings: customer-selected cleaner, voluntary accept/decline, concurrency-safe slots, UK timezone rules and access-controlled messaging.
+5. Approved test payments: funds-flow decision, connected-account onboarding, integer-pence price snapshots/ledger, signed idempotent webhooks, refunds and reconciliation.
+6. Operations: booking/dispute tooling, two-way reviews and support processes without automatic acceptance/rating sanctions.
+7. Pilot gates: dependency remediation, privacy/retention/DPIA review, legal/worker-status/insurance decisions, accessibility/device QA, security review and backup/restore rehearsal. Deployment needs separate approval.
 
-## New slice after integration
+## Automation and remaining decisions
 
-PR #10 merged the existing backlog into develop at f99a11b. GitHub confirms PRs #5-#9 merged; combined quality and database jobs passed. Main was unchanged.
+The configured cloud cadence is 06:00 Africa/Harare with a one-hour instruction budget. It was last observed paused and requiring user action on 30 December; a completed run marker exposed no readable result. Do not assume an upcoming run is active. The task prompt was updated to read this handoff and actual PR state. Normal future runs must create draft PRs, not merge.
 
-The next feature branch, feat/cleaner-onboarding-preview, adds an interactive session-only cleaner onboarding rehearsal (rate, areas, review and pending simulation). It is separate new work for owner review, not completed authentication or live onboarding. Physical Android smoke passed for review/pending, tab reset and zero-rate validation. See ONBOARDING_PREVIEW.md, THREAT_MODEL.md and PRIVACY_CHECKLIST.md. The 06:00 cloud task remains paused and requires user action.
-
-## Cleaning identity and launch feature
-
-The owner has now merged onboarding PR #11 and welcome/account preview PR #12 into develop (db5ceb5). Feature PR #14 integrates that reviewed base and applies the same cleaning icons to welcome, login/signup, onboarding, discovery and admin. Native launch uses the modern Expo splash plugin and matching adaptive icons. Test screenshots are saved in docs/screenshots. See BRAND_LAUNCH.md for actual checks and remaining native/platform QA. PR #14 remains for owner review; this agent did not merge it or release to main.
+Branch protections and an independent reviewer identity remain outstanding from the last check. The historical dependency audit reported 10 advisories (7 high, 3 moderate); it has not been rerun against this slice. Real personal data, evidence-backed vetting, bookings and payments remain disabled. Legal/privacy/payment decisions are not approved by UI completion.
