@@ -50,3 +50,4 @@ PORT must be an integer from 1 through 65535. ADMIN_ORIGIN must be an HTTP(S) or
 
 Demo search query contract: only the optional postcode parameter is accepted. Repeated/structured values, unknown parameter names and values over 32 characters return HTTP 400. See docs/API_VALIDATION.md.
 Mobile search reliability tests run with npm test (or npm run test -w @cleancall/mobile). Searches time out after eight seconds and can be retried; see docs/MOBILE_SEARCH.md for device QA.
+Optional synthetic database fixtures: follow docs/DATABASE_SEED.md. The seed requires a dedicated local schema and explicit opt-in; it does not connect the demo API to PostgreSQL.
