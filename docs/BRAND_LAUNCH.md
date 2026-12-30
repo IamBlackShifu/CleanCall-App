@@ -1,11 +1,11 @@
 # Cleaning identity and launch screen
 
-Branch: feat/cleaning-brand-launch, based on reviewed develop. This is independent of the onboarding rehearsal in PR #11; that feature remains preserved on its own branch.
+Branch: feat/cleaning-brand-launch, PR #14. The owner merged PRs #11 and #12 while this work was in progress. The feature now incorporates reviewed develop at db5ceb5 and preserves the welcome, sample login/signup and onboarding flows.
 
 ## Behaviour
 
 - Shared original outline icons for mobile and admin: cleaning sparkle/C mark, spray bottle, home, office, search, coverage pin and semantic task/navigation icons.
-- Mobile role tabs, service chips, search action, coverage, notices and cleaner introduction use icons with visible labels. Admin navigation, metrics, placeholders and browser tab use the same visual language.
+- Mobile welcome/login/signup, role tabs, service chips, search action, coverage, notices and cleaner onboarding use icons with visible labels. Admin navigation, metrics, placeholders and browser tab use the same visual language.
 - Native launch configuration: navy #102d4e, aqua #83ddd2 mark, 200-point configured image width, matching dark appearance. App icon, Android adaptive foreground and monochrome layer are included. The adaptive artwork stays inside the central safe zone.
 - No artificial startup wait and no network-dependent splash lock. Expo's normal ready-to-render lifecycle dismisses the native screen.
 - Development-only Preview splash screen control shows the composition and supports both Back to CleanCall and Android hardware Back. It is not part of the production flow and does not prove release launch timing.
@@ -16,7 +16,7 @@ Branch: feat/cleaning-brand-launch, based on reviewed develop. This is independe
 
 ## Executed verification
 
-Lint, all workspace typechecks, all 26 unit tests and contracts/API/admin production builds passed. Expo configuration introspection and isolated Android prebuild passed, including the generated splash theme and navy colour resources. Physical Android Expo Go bundled and rendered the mobile screens; cleaner-tab navigation, composition preview and hardware Back passed.
+Initial lint, workspace typechecks, 26 unit tests and contracts/API/admin production builds passed. After integrating owner-merged welcome/onboarding, lint, workspace typechecks and all 37 unit tests passed. Expo configuration introspection and isolated Android prebuild passed, including the generated splash theme and navy colour resources. Physical Android Expo Go bundled and rendered the integrated screens. Welcome -> cleaner sample signup -> onboarding, login -> customer discovery, guest discovery, composition preview -> workspace Back -> welcome Back all passed. The parent welcome handler now defers workspace Back events to App so it cannot intercept the splash preview.
 
 Browser checks passed at 1440x1100 and 390x844: three synthetic profiles loaded, all six navigation icons present alongside labels, cleaner navigation and native profile disclosure worked, verification remained a labelled future-feature placeholder, and the narrow page had no horizontal overflow. An initial CSS assertion expected inline-flex, but browser blockification correctly computed flex; the assertion was corrected to check actual visibility and width. No product workaround was needed.
 
@@ -24,8 +24,11 @@ The native release build result is recorded in the final PR handoff. Expo Go can
 
 ## Screenshots from testing
 
+- [Welcome](screenshots/brand-mobile-welcome.png)
+- [Sample signup](screenshots/brand-mobile-signup.png)
+- [Sample login](screenshots/brand-mobile-login.png)
 - [Mobile home](screenshots/brand-mobile-home.png)
-- [Cleaner introduction](screenshots/brand-mobile-cleaner.png)
+- [Cleaner onboarding](screenshots/brand-mobile-cleaner.png)
 - [Launch composition preview (not native release evidence)](screenshots/brand-mobile-splash-preview.png)
 - [Desktop dashboard](screenshots/brand-admin-desktop.png)
 - [Expanded profile](screenshots/brand-admin-profile.png)
@@ -33,3 +36,5 @@ The native release build result is recorded in the final PR handoff. Expo Go can
 - [Narrow dashboard](screenshots/brand-admin-narrow.png)
 
 Screenshots show synthetic data only. Expo developer controls may be visible; they are not product navigation. No authentication, verification or payment status changes; no migration or deployment.
+
+Native build note: the first Gradle 9 attempt failed during toolchain resolution with IBM_SEMERU because React Native's pinned Foojay 0.5.0 cannot provision on Gradle 9. An existing JDK 17 was located and selected for the retry; no framework or Gradle-plugin dependency was patched. An earlier build was cancelled to refresh the source snapshot when develop advanced. See https://github.com/reactwg/react-native-releases/issues/1349 for the upstream compatibility report. Native build completion is recorded separately; prebuild/config success is not release verification.

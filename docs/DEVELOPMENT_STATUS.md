@@ -35,6 +35,12 @@ Daily development is configured for 06:00 Africa/Harare with a one-hour instruct
 
 Live schedule check on 30 December: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
 
-## Visual slice in review
+## New slice after integration
 
-feat/cleaning-brand-launch adds a shared cleaning icon set, app/adaptive icons and native splash configuration. It starts from develop independently of PR #11. Seven real browser/device screenshots are saved in docs/screenshots; the splash screenshot is explicitly a composition preview. Read BRAND_LAUNCH.md for executed checks and remaining native/platform QA. Owner review remains required; no new feature was merged.
+PR #10 merged the existing backlog into develop at f99a11b. GitHub confirms PRs #5-#9 merged; combined quality and database jobs passed. Main was unchanged.
+
+The next feature branch, feat/cleaner-onboarding-preview, adds an interactive session-only cleaner onboarding rehearsal (rate, areas, review and pending simulation). It is separate new work for owner review, not completed authentication or live onboarding. Physical Android smoke passed for review/pending, tab reset and zero-rate validation. See ONBOARDING_PREVIEW.md, THREAT_MODEL.md and PRIVACY_CHECKLIST.md. The 06:00 cloud task remains paused and requires user action.
+
+## Cleaning identity and launch feature
+
+The owner has now merged onboarding PR #11 and welcome/account preview PR #12 into develop (db5ceb5). Feature PR #14 integrates that reviewed base and applies the same cleaning icons to welcome, login/signup, onboarding, discovery and admin. Native launch uses the modern Expo splash plugin and matching adaptive icons. Test screenshots are saved in docs/screenshots. See BRAND_LAUNCH.md for actual checks and remaining native/platform QA. PR #14 remains for owner review; this agent did not merge it or release to main.

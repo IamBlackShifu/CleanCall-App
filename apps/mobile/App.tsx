@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+import { OnboardingPreview } from './src/OnboardingPreview';
 import { Icon } from './src/Icon';
 import { LaunchPreview } from './src/LaunchPreview';
 import { createSearchRunner, type SearchState } from './src/search-runner';
@@ -21,9 +22,9 @@ import { parseCleanerSearchResponse } from '@cleancall/contracts';
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
 
-export default function App() {
+export default function App({ initialMode = 'customer', onExit }: { initialMode?: Mode; onExit?: () => void } = {}) {
   const [showLaunch, setShowLaunch] = useState(false);
-  const [mode, setMode] = useState<Mode>('customer');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [postcode, setPostcode] = useState('');
   const [{ cleaners, busy, error }, setSearchState] = useState<SearchState>({ cleaners: [], busy: false, error: null });
   const runner = useMemo(() => createSearchRunner(async (query, signal) => {
@@ -45,10 +46,10 @@ export default function App() {
   }, [runner]);
 
   useEffect(() => {
-    if (!showLaunch) return;
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => { setShowLaunch(false); return true; });
+    if (!showLaunch && !onExit) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => { if (showLaunch) setShowLaunch(false); else onExit?.(); return true; });
     return () => subscription.remove();
-  }, [showLaunch]);
+  }, [showLaunch, onExit]);
 
   if (__DEV__ && showLaunch) return <LaunchPreview onClose={() => setShowLaunch(false)} />;
 
@@ -59,7 +60,7 @@ export default function App() {
         <View style={styles.brandRow}>
           <View style={styles.mark}><Icon name="brand" size={30} colour="#83ddd2" /></View>
           <View><Text style={styles.brand}>CleanCall</Text><Text style={styles.brandSub}>A cleaner way to connect</Text></View>
-          <View style={styles.previewBadge}><Text style={styles.previewLabel}>M1 DEMO</Text></View>
+          <View style={styles.previewBadge}><Text style={styles.previewLabel}>DEMO</Text></View>
         </View>
 
         <View style={styles.segment} accessibilityRole="tablist">
@@ -99,9 +100,10 @@ export default function App() {
             )}
           </>
         ) : (
-          <View style={styles.cleanerIntro}><View style={styles.serviceRow}><Icon name="spray" size={30} colour="#83ddd2" /><Text style={styles.serviceText}>Independent cleaning</Text></View><Text style={styles.kicker}>FOR INDEPENDENT CLEANERS</Text><Text style={styles.heroTitle}>Your rates. Your schedule. Your choice.</Text><Text style={styles.heroDescription}>Set your own hourly rate, the areas you cover, and whether to accept each request. The cleaner onboarding and verification journey will arrive in Milestone 2.</Text><View style={styles.cleanerFeature}><Text style={styles.featureHeading}>What comes next</Text><View style={styles.featureRow}><Icon name="profile" size={20} colour="#83ddd2" /><Text style={styles.featureLine}>Create and edit your own profile</Text></View><View style={styles.featureRow}><Icon name="calendar" size={20} colour="#83ddd2" /><Text style={styles.featureLine}>Set your own availability and rates</Text></View><View style={styles.featureRow}><Icon name="review" size={20} colour="#83ddd2" /><Text style={styles.featureLine}>Choose whether to accept bookings</Text></View><View style={styles.featureRow}><Icon name="payments" size={20} colour="#83ddd2" /><Text style={styles.featureLine}>Manage payments and reviews</Text></View></View><View style={styles.notice}><Text style={styles.noticeText}>Sign-up and real bookings are not active. No real customer or cleaner data is collected.</Text></View></View>
+          <OnboardingPreview />
         )}
         <Text style={styles.footer}>CleanCall · Private development preview · UK marketplace concept</Text>
+        {onExit && <TouchableOpacity accessibilityRole="button" onPress={onExit} style={styles.launchButton}><Icon name="arrowLeft" size={20} /><Text style={styles.launchText}>Return to welcome</Text></TouchableOpacity>}
         {__DEV__ && <TouchableOpacity accessibilityRole="button" onPress={() => { Keyboard.dismiss(); setShowLaunch(true); }} style={styles.launchButton}><Icon name="brand" size={20} /><Text style={styles.launchText}>Preview splash screen</Text></TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
@@ -155,15 +157,10 @@ const styles = StyleSheet.create({
   empty: { backgroundColor: '#fff', borderRadius: 12, padding: 24 },
   emptyTitle: { color: '#29554a', fontWeight: '800' },
   emptyBody: { color: '#69877c', marginTop: 7, fontSize: 12 },
-  cleanerIntro: { backgroundColor: '#102d4e', padding: 22, borderRadius: 20 },
-  cleanerFeature: { padding: 19, backgroundColor: '#204969', borderRadius: 13, marginBottom: 17 },
-  featureHeading: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 15 },
-  featureLine: { color: '#c7eadd', fontSize: 12, flex: 1, lineHeight: 19 },
   serviceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 20 },
   serviceChip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 20, paddingHorizontal: 11, paddingVertical: 7, backgroundColor: '#204969' },
   serviceText: { color: '#d1e4ef', fontSize: 11, fontWeight: '700' },
   areaRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 9 },
-  featureRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 },
   launchButton: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 12 },
   launchText: { color: '#08777b', fontSize: 12, fontWeight: '700' },
   footer: { textAlign: 'center', color: '#526879', fontSize: 10, marginTop: 25 }
