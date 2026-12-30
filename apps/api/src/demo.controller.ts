@@ -1,14 +1,18 @@
 import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
+import { InvalidPostcodeError } from '@cleancall/contracts';
 import { findDemoCleaners } from './demo.service';
 
 @Controller('v1/demo')
 export class DemoController {
   @Get('cleaners')
-  findAll(@Query('postcode') postcode?: string) {
+  findAll(@Query() query: Record<string, unknown>) {
     try {
-      return findDemoCleaners(postcode);
+      if (Object.keys(query).some((key) => key !== 'postcode')) {
+        throw new InvalidPostcodeError();
+      }
+      return findDemoCleaners(query.postcode);
     } catch (error) {
-      if (error instanceof Error) throw new BadRequestException(error.message);
+      if (error instanceof InvalidPostcodeError) throw new BadRequestException(error.message);
       throw error;
     }
   }
