@@ -17,3 +17,6 @@
 .profile-details-body dt{font-weight:700;color:#102d4e;margin-top:12px}
 .profile-details-body dd{margin:5px 0 0;color:#526879;line-height:1.6}
 .profile-details-note{color:#526879;line-height:1.6;margin:16px 0 0;border-top:1px solid #d6e2df;padding-top:12px}
+
+/* Shared cleaning identity: keep symbols and labels together at every viewport. */
+.metric>svg{display:block;color:#08777b;margin-bottom:12px}.accent-metric>svg{color:#83ddd2}.feature-symbol{display:flex;justify-content:center;color:#08777b}.nav-icon{display:inline-flex}.brand-mark{background:#102d4e;color:#83ddd2;border:1px solid #365570}.brand-mark svg{width:30px;height:30px}

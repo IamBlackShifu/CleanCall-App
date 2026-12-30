@@ -34,3 +34,7 @@ Legal/worker-status, consumer protection, insurance and payment funds-flow decis
 Daily development is configured for 06:00 Africa/Harare with a one-hour instruction budget. The one-off cloud readiness check passed repository clone, dependency installation and baseline tests; this does not prove unattended authenticated Git push. Normal runs create draft feature PRs into develop and must not merge. Remote branch protections were last observed unconfigured; independent review identity is also outstanding. Read this file and actual open PRs at each run; do not repeat completed foundation work.
 
 Live schedule check on 30 December: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
+
+## Visual slice in review
+
+feat/cleaning-brand-launch adds a shared cleaning icon set, app/adaptive icons and native splash configuration. It starts from develop independently of PR #11. Seven real browser/device screenshots are saved in docs/screenshots; the splash screenshot is explicitly a composition preview. Read BRAND_LAUNCH.md for executed checks and remaining native/platform QA. Owner review remains required; no new feature was merged.

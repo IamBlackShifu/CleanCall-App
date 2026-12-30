@@ -48,3 +48,5 @@ Development workflow: feature branches -> owner-reviewed PRs into develop -> own
 Demo clients validate response shapes before rendering; see [response validation](docs/RESPONSE_VALIDATION.md).
 
 Current implementation, verification and next milestones: [Development status](docs/DEVELOPMENT_STATUS.md).
+
+Cleaning icons, native launch assets and visual QA: [Brand and launch screen](docs/BRAND_LAUNCH.md). Test screenshots live in [docs/screenshots](docs/screenshots).

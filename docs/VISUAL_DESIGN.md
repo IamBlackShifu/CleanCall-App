@@ -9,10 +9,12 @@ Provisional implementation for owner visual review. Intended for UK domestic and
 - Slate #526879: supporting copy on light surfaces.
 - Amber: sample/pending notices. Red: errors. Status always includes text.
 
-Use consistent outline icons with rounded caps, 24px view boxes and visible text labels. Sparkle represents cleaning; people, calendar, card and sliders represent their respective dashboard sections. A shield in navigation identifies the verification section only and does not certify a cleaner.
+Use consistent outline icons with rounded caps, 24px view boxes and visible text labels. The CleanCall mark combines a C-shaped sweep and cleaning sparkles. A spray bottle identifies the cleaner role, a house and office identify service contexts, and calendar, card and sliders identify their respective tasks. Verification navigation uses a review clipboard, not an approval badge.
 
 Use system sans-serif typography, clear hierarchy, British English, GBP prices and UK postcode labels. Avoid flag motifs, unsupported eco claims, certification badges and emoji navigation. Keep demo status visible. Both domestic and office use should feel welcome without implying services are live.
 
-Implemented in mobile colours and dashboard colours/icons. Mobile retains text-first controls; a native icon system and device visual QA remain follow-up work. No external fonts or icon dependencies added.
+The shared @cleancall/design package owns original vector paths and core colours. Mobile uses react-native-svg; the dashboard uses inline SVG. All control icons accompany visible text and are hidden from assistive technology to avoid duplicate names. Keep initials for people, rather than replacing identity with equipment icons.
 
-Validation: git diff --check passed. Browser/device visual checks and full build remain pending dependency installation.
+Native launch uses a navy background and aqua cleaning mark. No artificial startup delay or API dependency is introduced. A development-only launch composition preview is available for review in Expo Go; it is not evidence of native launch timing. See BRAND_LAUNCH.md.
+
+Owner direction: capture actual screenshots while testing UI and save them under docs/screenshots with descriptive feature/platform/state names. Check screenshots for private content before committing. Keep baseline evidence, and clearly label previews and untested platforms.
