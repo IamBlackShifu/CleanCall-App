@@ -34,3 +34,9 @@ Legal/worker-status, consumer protection, insurance and payment funds-flow decis
 Daily development is configured for 06:00 Africa/Harare with a one-hour instruction budget. The one-off cloud readiness check passed repository clone, dependency installation and baseline tests; this does not prove unattended authenticated Git push. Normal runs create draft feature PRs into develop and must not merge. Remote branch protections were last observed unconfigured; independent review identity is also outstanding. Read this file and actual open PRs at each run; do not repeat completed foundation work.
 
 Live schedule check on 30 December: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
+
+## New slice after integration
+
+PR #10 merged the existing backlog into develop at f99a11b. GitHub confirms PRs #5-#9 merged; combined quality and database jobs passed. Main was unchanged.
+
+The next feature branch, feat/cleaner-onboarding-preview, adds an interactive session-only cleaner onboarding rehearsal (rate, areas, review and pending simulation). It is separate new work for owner review, not completed authentication or live onboarding. Physical Android smoke passed for review/pending, tab reset and zero-rate validation. See ONBOARDING_PREVIEW.md, THREAT_MODEL.md and PRIVACY_CHECKLIST.md. The 06:00 cloud task remains paused and requires user action.
