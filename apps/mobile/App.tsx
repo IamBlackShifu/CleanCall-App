@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
+import { OnboardingPreview } from './src/OnboardingPreview';
 import { createSearchRunner, type SearchState } from './src/search-runner';
 import { parseCleanerSearchResponse } from '@cleancall/contracts';
 
@@ -47,7 +48,7 @@ export default function App() {
         <View style={styles.brandRow}>
           <View style={styles.mark}><Text style={styles.markText}>C<Text style={styles.dot}>.</Text></Text></View>
           <View><Text style={styles.brand}>CleanCall</Text><Text style={styles.brandSub}>A cleaner way to connect</Text></View>
-          <View style={styles.previewBadge}><Text style={styles.previewLabel}>M1 DEMO</Text></View>
+          <View style={styles.previewBadge}><Text style={styles.previewLabel}>DEMO</Text></View>
         </View>
 
         <View style={styles.segment} accessibilityRole="tablist">
@@ -86,7 +87,7 @@ export default function App() {
             )}
           </>
         ) : (
-          <View style={styles.cleanerIntro}><Text style={styles.kicker}>FOR INDEPENDENT CLEANERS</Text><Text style={styles.heroTitle}>Your rates. Your schedule. Your choice.</Text><Text style={styles.heroDescription}>Set your own hourly rate, the areas you cover, and whether to accept each request. The cleaner onboarding and verification journey will arrive in Milestone 2.</Text><View style={styles.cleanerFeature}><Text style={styles.featureHeading}>What comes next</Text><Text style={styles.featureLine}>✓ Create and edit your own profile</Text><Text style={styles.featureLine}>✓ Set your own availability and rates</Text><Text style={styles.featureLine}>✓ Choose whether to accept bookings</Text><Text style={styles.featureLine}>✓ Manage payments and reviews</Text></View><View style={styles.notice}><Text style={styles.noticeText}>Sign-up and real bookings are not active. No real customer or cleaner data is collected.</Text></View></View>
+          <OnboardingPreview />
         )}
         <Text style={styles.footer}>CleanCall · Private development preview · UK marketplace concept</Text>
       </ScrollView>
@@ -143,9 +144,5 @@ const styles = StyleSheet.create({
   empty: { backgroundColor: '#fff', borderRadius: 12, padding: 24 },
   emptyTitle: { color: '#29554a', fontWeight: '800' },
   emptyBody: { color: '#69877c', marginTop: 7, fontSize: 12 },
-  cleanerIntro: { backgroundColor: '#102d4e', padding: 22, borderRadius: 20 },
-  cleanerFeature: { padding: 19, backgroundColor: '#204969', borderRadius: 13, marginBottom: 17 },
-  featureHeading: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 15 },
-  featureLine: { color: '#c7eadd', fontSize: 12, marginBottom: 12 },
   footer: { textAlign: 'center', color: '#526879', fontSize: 10, marginTop: 25 }
 });
