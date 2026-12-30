@@ -15,7 +15,7 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |
 | docs | Scope, roadmap, architecture, implementation prompts, decisions and local setup |
 
-The M1 API uses ONLY synthetic sample data; the database schema is not connected to the API. Neither the dashboard nor the mobile preview handles real user registration, vetting or payments.
+The M1 API uses ONLY synthetic sample data; the database schema is not connected to the API. Neither the dashboard nor the mobile preview handles real user registration, vetting or payments. The mobile [welcome and account preview](docs/MOBILE_ACCOUNT_PREVIEW.md) uses fictional details only.
 
 **Local setup:** [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md)
 

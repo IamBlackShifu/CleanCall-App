@@ -18,8 +18,8 @@ import { parseCleanerSearchResponse } from '@cleancall/contracts';
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
 
-export default function App() {
-  const [mode, setMode] = useState<Mode>('customer');
+export default function App({ initialMode = 'customer', onExit }: { initialMode?: Mode; onExit?: () => void } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [postcode, setPostcode] = useState('');
   const [{ cleaners, busy, error }, setSearchState] = useState<SearchState>({ cleaners: [], busy: false, error: null });
   const runner = useMemo(() => createSearchRunner(async (query, signal) => {
@@ -89,6 +89,7 @@ export default function App() {
           <View style={styles.cleanerIntro}><Text style={styles.kicker}>FOR INDEPENDENT CLEANERS</Text><Text style={styles.heroTitle}>Your rates. Your schedule. Your choice.</Text><Text style={styles.heroDescription}>Set your own hourly rate, the areas you cover, and whether to accept each request. The cleaner onboarding and verification journey will arrive in Milestone 2.</Text><View style={styles.cleanerFeature}><Text style={styles.featureHeading}>What comes next</Text><Text style={styles.featureLine}>✓ Create and edit your own profile</Text><Text style={styles.featureLine}>✓ Set your own availability and rates</Text><Text style={styles.featureLine}>✓ Choose whether to accept bookings</Text><Text style={styles.featureLine}>✓ Manage payments and reviews</Text></View><View style={styles.notice}><Text style={styles.noticeText}>Sign-up and real bookings are not active. No real customer or cleaner data is collected.</Text></View></View>
         )}
         <Text style={styles.footer}>CleanCall · Private development preview · UK marketplace concept</Text>
+        {onExit && <TouchableOpacity accessibilityRole="button" onPress={onExit} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#08777b', fontWeight: '800' }}>Return to welcome</Text></TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );
