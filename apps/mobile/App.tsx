@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Keyboard,
@@ -12,7 +12,8 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import type { CleanerSummary, CleanerSearchResponse } from '@cleancall/contracts';
+import { createSearchRunner, type SearchState } from './src/search-runner';
+import { parseCleanerSearchResponse } from '@cleancall/contracts';
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
@@ -20,36 +21,24 @@ type Mode = 'customer' | 'cleaner';
 export default function App() {
   const [mode, setMode] = useState<Mode>('customer');
   const [postcode, setPostcode] = useState('');
-  const [cleaners, setCleaners] = useState<CleanerSummary[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [{ cleaners, busy, error }, setSearchState] = useState<SearchState>({ cleaners: [], busy: false, error: null });
+  const runner = useMemo(() => createSearchRunner(async (query, signal) => {
+    const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
+    const response = await fetch(url, { signal });
+    const data: unknown = await response.json();
+    if (!response.ok) throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
+    return parseCleanerSearchResponse(data).data;
+  }, setSearchState), []);
 
   async function search(query: string): Promise<void> {
     Keyboard.dismiss();
-    setBusy(true);
-    setError(null);
-    try {
-      const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
-      const result = await fetch(url);
-      const data = (await result.json()) as CleanerSearchResponse | { message?: string };
-      if (!result.ok) {
-        throw new Error('message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
-      }
-      if (!('demo' in data) || data.demo !== true || !('data' in data) || !Array.isArray(data.data)) {
-        throw new Error('The API returned an unexpected response.');
-      }
-      setCleaners(data.data);
-    } catch (reason) {
-      setCleaners([]);
-      setError(reason instanceof Error ? reason.message : 'Could not connect to the demo API.');
-    } finally {
-      setBusy(false);
-    }
+    await runner.run(query);
   }
 
   useEffect(() => {
-    void search('');
-  }, []);
+    void runner.run('');
+    return () => runner.cancel();
+  }, [runner]);
 
   return (
     <SafeAreaView style={styles.safe}>

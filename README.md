@@ -9,7 +9,7 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 | Path | Purpose |
 | --- | --- |
 | apps/mobile | Expo React Native app, customer discovery preview and cleaner introduction |
-| apps/admin | Next.js operator dashboard, synthetic example profiles |
+| apps/admin | Next.js operator dashboard, synthetic example profiles with expandable read-only details |
 | apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
 | packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |
@@ -44,3 +44,7 @@ Optional PostgreSQL: docker compose up -d postgres and follow the database steps
 Visual direction: [Design guide](docs/VISUAL_DESIGN.md). Navy, teal and clean white surfaces support domestic and commercial cleaning previews.
 
 Development workflow: feature branches -> owner-reviewed PRs into develop -> owner-reviewed release PR into main. See [Autonomous development](docs/AUTONOMOUS_DEVELOPMENT.md).
+
+Demo clients validate response shapes before rendering; see [response validation](docs/RESPONSE_VALIDATION.md).
+
+Current implementation, verification and next milestones: [Development status](docs/DEVELOPMENT_STATUS.md).
