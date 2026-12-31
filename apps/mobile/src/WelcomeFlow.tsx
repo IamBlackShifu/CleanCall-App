@@ -1,10 +1,10 @@
+import { SafeAreaProvider, SafeAreaView, initialWindowMetrics } from 'react-native-safe-area-context';
 import { useEffect, useState, type ReactNode } from "react";
 import {
   BackHandler,
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -30,6 +30,10 @@ const colours = { ...brandColours, border: "#dce7eb", white: "#ffffff" };
 type Route = "welcome" | AccountScreen | "workspace";
 
 export default function WelcomeFlow() {
+  return <SafeAreaProvider initialMetrics={initialWindowMetrics}><WelcomeRoutes /></SafeAreaProvider>;
+}
+
+function WelcomeRoutes() {
   const [route, setRoute] = useState<Route>("welcome");
   const [role, setRole] = useState<PreviewRole>("customer");
   useEffect(() => {

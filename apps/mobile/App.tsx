@@ -1,10 +1,10 @@
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
   Keyboard,
   Platform,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
