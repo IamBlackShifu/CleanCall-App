@@ -4,3 +4,16 @@
 .nav-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}.brand-mark svg{width:26px;height:26px}.feature-symbol svg{width:40px;height:40px}.nav-item{min-height:44px}.search-label input{min-height:44px}.muted{line-height:1.6}
 
 .skip-link{position:fixed;top:8px;left:8px;transform:translateY(-150%);z-index:100;background:#fff;color:#102d4e;padding:12px 18px;border:2px solid #08777b;border-radius:8px}.skip-link:focus{transform:translateY(0)}.directory-status{padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#526879;font-size:12px}.directory-status button{min-height:44px;border:1px solid #08777b;border-radius:8px;background:white;color:#08777b;padding:8px 12px}.navigation button:focus-visible{outline-color:#83ddd2}
+
+.profile-cell{align-items:flex-start}
+.profile-details{max-width:380px}
+.profile-details summary{cursor:pointer;min-height:44px;padding:4px 0;color:#102d4e}
+.profile-details summary:focus-visible{outline:3px solid #08777b;outline-offset:4px;border-radius:4px}
+.profile-details-hint{display:block;color:#08777b;font-size:11px;margin-top:5px;text-decoration:underline;text-underline-offset:3px}
+.profile-details[open] .profile-details-hint{display:none}
+.profile-details-body{margin:10px 0;padding:16px;background:#f3f7fa;border:1px solid #d6e2df;border-radius:10px;min-width:240px}
+.profile-details-body .sample-pill{white-space:normal;line-height:1.6;margin:0 0 12px}
+.profile-details-body dl{margin:0}
+.profile-details-body dt{font-weight:700;color:#102d4e;margin-top:12px}
+.profile-details-body dd{margin:5px 0 0;color:#526879;line-height:1.6}
+.profile-details-note{color:#526879;line-height:1.6;margin:16px 0 0;border-top:1px solid #d6e2df;padding-top:12px}

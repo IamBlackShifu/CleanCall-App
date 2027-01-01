@@ -2,9 +2,14 @@
   "name": "cleancall",
   "private": true,
   "version": "0.1.0",
-  "description": "CleanCall marketplace — engineering foundation (demo-only)",
-  "workspaces": ["apps/*", "packages/*"],
-  "engines": {"node": ">=22.12.0"},
+  "description": "CleanCall marketplace \u00e2\u20ac\u201d engineering foundation (demo-only)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev:api": "npm run dev -w @cleancall/api",
     "dev:admin": "npm run dev -w @cleancall/admin",
@@ -17,7 +22,8 @@
     "db:validate": "npm run validate -w @cleancall/database",
     "db:migrate": "npm run migrate:dev -w @cleancall/database",
     "db:generate": "npm run generate -w @cleancall/database",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "db:seed:demo": "npm run seed:demo -w @cleancall/database"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.0",

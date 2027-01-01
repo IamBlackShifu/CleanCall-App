@@ -6,8 +6,19 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "ios": { "supportsTablet": true },
-    "android": { "package": "com.cleancall.demo" },
-    "experiments": { "tsconfigPaths": true }
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.cleancall.demo"
+    },
+    "experiments": {
+      "tsconfigPaths": true
+    },
+    "splash": {
+      "image": "./assets/splash-mark.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#102d4e"
+    }
   }
 }

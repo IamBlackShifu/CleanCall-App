@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Keyboard,
@@ -12,44 +12,34 @@ import {
   TouchableOpacity,
   View
 } from 'react-native';
-import type { CleanerSummary, CleanerSearchResponse } from '@cleancall/contracts';
+import { OnboardingPreview } from './src/OnboardingPreview';
+import { createSearchRunner, type SearchState } from './src/search-runner';
+import { parseCleanerSearchResponse } from '@cleancall/contracts';
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL || (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
 type Mode = 'customer' | 'cleaner';
 
-export default function App() {
-  const [mode, setMode] = useState<Mode>('customer');
+export default function App({ initialMode = 'customer', onExit }: { initialMode?: Mode; onExit?: () => void } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [postcode, setPostcode] = useState('');
-  const [cleaners, setCleaners] = useState<CleanerSummary[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [{ cleaners, busy, error }, setSearchState] = useState<SearchState>({ cleaners: [], busy: false, error: null });
+  const runner = useMemo(() => createSearchRunner(async (query, signal) => {
+    const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
+    const response = await fetch(url, { signal });
+    const data: unknown = await response.json();
+    if (!response.ok) throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
+    return parseCleanerSearchResponse(data).data;
+  }, setSearchState), []);
 
   async function search(query: string): Promise<void> {
     Keyboard.dismiss();
-    setBusy(true);
-    setError(null);
-    try {
-      const url = API_BASE + '/v1/demo/cleaners' + (query.trim() ? '?postcode=' + encodeURIComponent(query.trim()) : '');
-      const result = await fetch(url);
-      const data = (await result.json()) as CleanerSearchResponse | { message?: string };
-      if (!result.ok) {
-        throw new Error('message' in data && typeof data.message === 'string' ? data.message : 'Search failed.');
-      }
-      if (!('demo' in data) || data.demo !== true || !('data' in data) || !Array.isArray(data.data)) {
-        throw new Error('The API returned an unexpected response.');
-      }
-      setCleaners(data.data);
-    } catch (reason) {
-      setCleaners([]);
-      setError(reason instanceof Error ? reason.message : 'Could not connect to the demo API.');
-    } finally {
-      setBusy(false);
-    }
+    await runner.run(query);
   }
 
   useEffect(() => {
-    void search('');
-  }, []);
+    void runner.run('');
+    return () => runner.cancel();
+  }, [runner]);
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -58,7 +48,7 @@ export default function App() {
         <View style={styles.brandRow}>
           <View style={styles.mark}><Text style={styles.markText}>C<Text style={styles.dot}>.</Text></Text></View>
           <View><Text style={styles.brand}>CleanCall</Text><Text style={styles.brandSub}>A cleaner way to connect</Text></View>
-          <View style={styles.previewBadge}><Text style={styles.previewLabel}>M1 DEMO</Text></View>
+          <View style={styles.previewBadge}><Text style={styles.previewLabel}>DEMO</Text></View>
         </View>
 
         <View style={styles.segment} accessibilityRole="tablist">
@@ -97,9 +87,10 @@ export default function App() {
             )}
           </>
         ) : (
-          <View style={styles.cleanerIntro}><Text style={styles.kicker}>FOR INDEPENDENT CLEANERS</Text><Text style={styles.heroTitle}>Your rates. Your schedule. Your choice.</Text><Text style={styles.heroDescription}>Set your own hourly rate, the areas you cover, and whether to accept each request. The cleaner onboarding and verification journey will arrive in Milestone 2.</Text><View style={styles.cleanerFeature}><Text style={styles.featureHeading}>What comes next</Text><Text style={styles.featureLine}>✓ Create and edit your own profile</Text><Text style={styles.featureLine}>✓ Set your own availability and rates</Text><Text style={styles.featureLine}>✓ Choose whether to accept bookings</Text><Text style={styles.featureLine}>✓ Manage payments and reviews</Text></View><View style={styles.notice}><Text style={styles.noticeText}>Sign-up and real bookings are not active. No real customer or cleaner data is collected.</Text></View></View>
+          <OnboardingPreview />
         )}
         <Text style={styles.footer}>CleanCall · Private development preview · UK marketplace concept</Text>
+        {onExit && <TouchableOpacity accessibilityRole="button" onPress={onExit} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: '#08777b', fontWeight: '800' }}>Return to welcome</Text></TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   );
@@ -154,9 +145,5 @@ const styles = StyleSheet.create({
   empty: { backgroundColor: '#fff', borderRadius: 12, padding: 24 },
   emptyTitle: { color: '#29554a', fontWeight: '800' },
   emptyBody: { color: '#69877c', marginTop: 7, fontSize: 12 },
-  cleanerIntro: { backgroundColor: '#102d4e', padding: 22, borderRadius: 20 },
-  cleanerFeature: { padding: 19, backgroundColor: '#204969', borderRadius: 13, marginBottom: 17 },
-  featureHeading: { color: '#fff', fontSize: 15, fontWeight: '800', marginBottom: 15 },
-  featureLine: { color: '#c7eadd', fontSize: 12, marginBottom: 12 },
   footer: { textAlign: 'center', color: '#526879', fontSize: 10, marginTop: 25 }
 });

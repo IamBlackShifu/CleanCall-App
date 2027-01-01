@@ -8,14 +8,14 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 
 | Path | Purpose |
 | --- | --- |
-| apps/mobile | Expo React Native app, customer discovery preview and cleaner introduction |
-| apps/admin | Next.js operator dashboard, synthetic example profiles |
+| apps/mobile | Expo React Native app, customer discovery and session-only cleaner onboarding rehearsal |
+| apps/admin | Next.js operator dashboard, synthetic example profiles with expandable read-only details |
 | apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
 | packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |
 | docs | Scope, roadmap, architecture, implementation prompts, decisions and local setup |
 
-The M1 API uses ONLY synthetic sample data; the database schema is not connected to the API. Neither the dashboard nor the mobile preview handles real user registration, vetting or payments.
+The M1 API uses ONLY synthetic sample data; the database schema is not connected to the API. Neither the dashboard nor the mobile preview handles real user registration, vetting or payments. The mobile [welcome and account preview](docs/MOBILE_ACCOUNT_PREVIEW.md) uses fictional details only.
 
 **Local setup:** [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md)
 
@@ -44,3 +44,9 @@ Optional PostgreSQL: docker compose up -d postgres and follow the database steps
 Visual direction: [Design guide](docs/VISUAL_DESIGN.md). Navy, teal and clean white surfaces support domestic and commercial cleaning previews.
 
 Development workflow: feature branches -> owner-reviewed PRs into develop -> owner-reviewed release PR into main. See [Autonomous development](docs/AUTONOMOUS_DEVELOPMENT.md).
+
+Demo clients validate response shapes before rendering; see [response validation](docs/RESPONSE_VALIDATION.md).
+
+Current implementation, verification and next milestones: [Development status](docs/DEVELOPMENT_STATUS.md).
+
+Cleaner onboarding UX rehearsal (session-only, fictional identity): [Onboarding preview](docs/ONBOARDING_PREVIEW.md).

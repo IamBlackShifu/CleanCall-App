@@ -1,4 +1,4 @@
-# CleanCall — Local development (M1 preview)
+# CleanCall â€” Local development (M1 preview)
 
 This is a demo-only engineering baseline, NOT a bookable or payment-enabled service.
 
@@ -42,3 +42,12 @@ Dependencies require network access the first time. CI is configured but must be
 
 ## Known exclusions
 No authentication, identity/right-to-work/DBS verification, booking, Stripe payments, refunds, admin authorisation or real customer data. Do not deploy an unprotected admin dashboard to the public internet.
+
+## Demo API runtime configuration
+The API binds to 127.0.0.1 by default. For physical phone or Android emulator testing, explicitly set HOST=0.0.0.0 in the API process on a trusted network. CORS is not authentication. Do not expose this demo publicly. NODE_ENV=production is rejected by the demo API; build validation does not require production API startup.
+
+PORT must be an integer from 1 through 65535. ADMIN_ORIGIN must be an HTTP(S) origin without credentials, paths, queries or fragments. Configuration is validated before opening the listener. Set variables in the process environment; .env.example is a template, not automatically loaded by the API.
+
+Demo search query contract: only the optional postcode parameter is accepted. Repeated/structured values, unknown parameter names and values over 32 characters return HTTP 400. See docs/API_VALIDATION.md.
+Mobile search reliability tests run with npm test (or npm run test -w @cleancall/mobile). Searches time out after eight seconds and can be retried; see docs/MOBILE_SEARCH.md for device QA.
+Optional synthetic database fixtures: follow docs/DATABASE_SEED.md. The seed requires a dedicated local schema and explicit opt-in; it does not connect the demo API to PostgreSQL.
