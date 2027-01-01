@@ -67,7 +67,7 @@ export default function App({ onExit }: { onExit?: () => void } = {}) {
               <Text style={styles.heroDescription}>For homes, offices and shared spaces. Explore independent cleaners in your area and choose who you want to book.</Text>
               <View style={styles.searchCard}>
                 <Text style={styles.inputLabel}>YOUR POSTCODE</Text>
-                <TextInput style={styles.input} value={postcode} onChangeText={setPostcode} placeholder="e.g. E1 or SW1A 1AA" autoCapitalize="characters" autoCorrect={false} returnKeyType="search" onSubmitEditing={() => void search(postcode)} accessibilityLabel="UK postcode or outward area" />
+                <TextInput style={styles.input} value={postcode} onChangeText={setPostcode} placeholder="e.g. E1 or SW1A 1AA" placeholderTextColor="#526879" autoCapitalize="characters" autoCorrect={false} returnKeyType="search" onSubmitEditing={() => void search(postcode)} accessibilityLabel="UK postcode or outward area" />
                 <TouchableOpacity onPress={() => void search(postcode)} disabled={busy} style={styles.primaryButton} accessibilityRole="button"><Icon name="search" size={19} colour="#0E3B66" /><Text style={styles.primaryButtonText}>{busy ? 'Searching…' : 'Find sample cleaners'}</Text></TouchableOpacity>
               </View>
             </View>

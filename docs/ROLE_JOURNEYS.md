@@ -22,8 +22,23 @@ Nunito is bundled locally (Expo font package / SIL OFL); the dashboard hosts its
 
 API dev startup originally failed because tsx did not load the decorator-enabled build tsconfig. The dev command now explicitly selects it; startup and /health returned successfully on an isolated test port. Compiled API continues serving the three fictional profiles on loopback 4001.
 
-Native build/device verification is in progress. Expo Go auto-updated to SDK 58, so the SDK 55 source is being verified in a local native release variant. Do not treat older brand-* screenshots as evidence for this revision.
+Native release build passed in 6m 21s (316 tasks), installed and cold-launched. Physical navigation checks passed for both role paths, role-preserving account switching, customer-only guest entry and hardware Back. Actual white splash captured. Device testing found misleading customer placeholders in cleaner signup and a faint postcode placeholder; the final APK refresh built in 2m 48s, installed and the updated screenshots confirm both fixes. Mobile typecheck and lint passed again. The font import now bundles only the requested 700 face. The native customer discovery screen reports a network error against the loopback HTTP API; this networking check is not counted as passed. Expo Go auto-updated to SDK 58, so the SDK 55 source is being verified in a local native release variant. Do not treat older brand-* screenshots as evidence for this revision.
 
 ## Remaining
 
 Owner review, real authentication/server permissions, persisted profiles/mock review, availability and voluntary booking requests, approved payment flows, iOS, TalkBack/large-font checks, production HTTPS networking and dependency remediation.
+
+## Current screenshots
+
+- [Journey chooser](screenshots/journey-mobile-choose.png)
+- [Actual white native splash](screenshots/journey-mobile-native-splash.png)
+- [Cleaner start](screenshots/journey-mobile-cleaner-entry.png)
+- [Cleaner signup](screenshots/journey-mobile-cleaner-signup.png)
+- [Cleaner workspace](screenshots/journey-mobile-cleaner-workspace.png)
+- [Customer start](screenshots/journey-mobile-customer-entry.png)
+- [Customer login](screenshots/journey-mobile-customer-login.png)
+- [Customer workspace / network error state](screenshots/journey-mobile-customer-workspace.png)
+- [Desktop dashboard](screenshots/journey-admin-desktop.png)
+- [Narrow dashboard](screenshots/journey-admin-narrow.png)
+- [Expanded admin profile](screenshots/journey-admin-profile.png)
+- [Admin verification placeholder](screenshots/journey-admin-verification-placeholder.png)

@@ -33,3 +33,7 @@ Generated native folders and signing-key formats are ignored by Git. app.json, c
 31 December result: the short-path JDK 17 build passed (26m 2s, 277 tasks), the arm64 APK installed, and its cold splash/welcome rendered. See BRAND_LAUNCH.md for native screenshots and the subsequently verified system-bar overlap correction. Device screenrecord returned encoder error -38; sequential adb exec-out screencap -p images provided launch evidence instead.
 
 Final safe-area build: 9m 34s, 316 tasks (222 executed, 94 up-to-date). Install, repeat cold launch, welcome heading/account action, login and hardware Back to welcome passed. Captured native splash, welcome and login after the owner unlocked the phone; no lock-screen or notification-banner images are committed.
+
+## 1 January journey/design revision
+
+The separate customer/cleaner journeys and new palette, Nunito 700 and white splash built successfully (6m 21s), followed by the field-placeholder polish build (2m 48s). Both installed and cold-launched. Role navigation, account switching, customer-only guest and hardware Back passed on the phone. See ROLE_JOURNEYS.md and journey-* screenshots. Native customer discovery currently reports Network request failed against the loopback HTTP API; production HTTPS/native networking is not verified. Expo Go had updated to SDK 58, so these checks used the local SDK 55 APK with development signing.

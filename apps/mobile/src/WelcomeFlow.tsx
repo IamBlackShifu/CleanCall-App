@@ -13,7 +13,8 @@ import {
   View,
 } from "react-native";
 import App from "../App";
-import { useFonts, Nunito_700Bold } from '@expo-google-fonts/nunito';
+import { useFonts } from 'expo-font';
+import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 import { CleanerWorkspace } from './CleanerWorkspace';
 import { initialJourney, journeyReducer } from './journey';
 import { Icon } from "./Icon";
@@ -251,7 +252,7 @@ function AccountPage({
                 value={fields.name}
                 onChange={(v) => update("name", v)}
                 error={errors.name}
-                placeholder="Demo Customer"
+                placeholder={sampleAccount(role).name}
               />
             )}
             <Field
@@ -259,7 +260,7 @@ function AccountPage({
               value={fields.email}
               onChange={(v) => update("email", v)}
               error={errors.email}
-              placeholder="customer@example.test"
+              placeholder={sampleAccount(role).email}
               email
             />
             <Field

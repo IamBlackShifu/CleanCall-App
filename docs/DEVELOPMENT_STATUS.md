@@ -1,62 +1,60 @@
-# CleanCall development status - 1 January 2027
+# CleanCall - done and pending
+
+Last updated: 1 January 2027. Source of truth: repository code, executed checks and owner-reviewed branch history.
 
 ## Where we are
 
-Engineering foundation and M2 interface previews are implemented with synthetic data. This is not an authenticated or bookable marketplace. The API still serves fictional discovery fixtures; the PostgreSQL schema/seed is not connected to live profile editing.
+**Engineering foundation is implemented. Customer, cleaner and admin interfaces are working synthetic previews. Real accounts, vetting, bookings and payments are not implemented.**
 
-Reviewed develop is db5ceb5, including the previous foundation backlog, cleaner onboarding PR #11 and welcome/account preview PR #12. PR #14 (feat/cleaning-brand-launch) incorporates that base and adds the shared cleaning identity and native launch assets. The owner revised this ongoing slice on 1 January: separate customer/cleaner journeys, bright teal/sky/navy/white, Nunito Bold 700 and a pin/drop/sparkle reference. Implementation now includes those changes; it remains for owner review. No merge, main release or deployment by this agent.
+Reviewed develop is db5ceb5 (including PRs #11 and #12). Current work is on feat/cleaning-brand-launch in [draft PR #14](https://github.com/IamBlackShifu/CleanCall-App/pull/14), targeting develop. The owner requested the January journey/design revision while this draft was under review. It has not been merged, released to main or deployed by this agent.
 
-## Current slice - 1 January
+## What has been done
 
-Separate chooser, role-specific welcome/account routes and distinct customer discovery / cleaner onboarding components are implemented. Cleaner screens do not mount discovery or fetch its profiles. Guest access belongs only to the customer journey. This is UI isolation, not server authorization. Details and current screenshots: ROLE_JOURNEYS.md.
+| Area | Implemented now | Limit |
+| --- | --- | --- |
+| Foundation | Mobile, admin, API, shared contracts/design/database workspaces; lint, typechecks, unit tests and CI | No production deployment |
+| Customer journey | Dedicated entry, customer signup/login preview, guest path, postcode discovery and retry/error states | Fictional accounts/profiles; no booking |
+| Cleaner journey | Dedicated entry/account flow and separate onboarding workspace; cleaner-set rates and areas | Session-only sample data; no live application or work allocation |
+| Journey separation | Role retained between signup/login; no role toggle inside accounts/workspaces; Back returns to that journey | UI separation only, not server authorization |
+| Identity/design | #00C2C2 teal, #29A3E3 sky, #0E3B66 navy and white; Nunito Bold 700; vector adaptation of supplied pin/drop/sparkle mark | Owner visual review pending |
+| Native assets | Regenerated app/adaptive/monochrome icons and white splash; Android system-bar safe areas | iOS/other device masks not verified |
+| Admin dashboard | Responsive skeleton, fictional cleaner directory/filtering, expandable profiles, labelled navigation icons | Vetting/bookings/payments screens remain placeholders |
+| API | Validated synthetic discovery, local-only safe defaults; dev watcher tsconfig corrected | Not connected to real profile storage/auth |
+| Database | Prisma schema, migration and guarded repeatable fictional seed with CI | Schema is not integrated into profile editing/discovery |
+| Documentation | Design guide, role journeys, threat model, privacy checklist, native build notes and screenshot evidence | Legal/privacy/payment reviews remain open |
 
-The requested palette and locally bundled Nunito 700 are applied across mobile/admin, and a vector adaptation of the supplied mark regenerates the icon/splash assets. Latest lint, typechecks, 41 unit tests, API/admin builds, four browser states and asset metadata checks pass. The native APK rebuild and device screenshots are in progress. The API dev command also now selects its decorator-enabled TypeScript config; startup and health were verified.
+## What was verified
 
-The sections below retain prior verification history; brand-* screenshots and 31 December native timing describe the previous artwork. New journey-* evidence identifies this revision.
+- **41 unit tests passed**, including four journey-isolation tests. Lint and all workspace typechecks passed.
+- GitHub quality and PostgreSQL database checks passed on January feature commit add77f4.
+- API and admin production builds passed. Corrected API development startup and /health passed on an isolated local port.
+- Browser QA passed at 1440x1100 and 390x844: Nunito headings, exact teal accent, profiles, navigation/disclosure and no narrow-page overflow. Four screenshots saved.
+- Icon/splash sizes and alpha checks passed. Navy-on-teal normal-text contrast measured 5.17:1.
+- January Android release variant built in 6m 21s (316 tasks), installed and cold-launched on the connected phone. The white splash and updated chooser were visually inspected.
+- Physical phone navigation passed: cleaner signup -> cleaner workspace; cleaner login/signup retains cleaner role; customer login -> customer workspace; customer-only guest path; hardware Back returns through the correct entry to the chooser.
+- Final UI polish found during device testing: cleaner-specific empty-field examples and visible postcode placeholder text are implemented. The final APK refresh also built successfully in 2m 48s (17 tasks executed, 299 up-to-date), installed and cold-launched. Refreshed screenshots confirm both corrections. Only the Nunito 700 face is bundled, avoiding unused font weights.
 
-## Done
+Twelve current screenshots are saved and inspected (eight native mobile states, four browser states). Current evidence: [ROLE_JOURNEYS.md](ROLE_JOURNEYS.md) and journey-* files in [screenshots](screenshots). Earlier brand-* images and December native build timing are historical, retained separately in [BRAND_LAUNCH.md](BRAND_LAUNCH.md).
 
-| Area | Implemented behaviour |
+## What is still pending - delivery order
+
+1. **Finish review/QA:** owner review of PR #14, native API networking, TalkBack, larger fonts, iOS and more launcher masks. The native release preview currently shows a network error against the loopback HTTP demo API; dashboard discovery returns all three synthetic profiles. Do not present native discovery networking as verified.
+2. **Real identity and permissions:** select/document the auth adapter; secure login/recovery, customer/cleaner/admin roles, server ownership checks and authorization tests. Demo login currently grants no real authority.
+3. **Persisted profiles and mock review:** wire the database to protected profile editing, audit admin review decisions, implement explicit pending/needs-info/approved/rejected states and prevent unapproved real profiles appearing in discovery.
+4. **Availability and bookings:** cleaner-controlled availability, customer-selected cleaner, voluntary accept/decline, slot concurrency and UK timezone handling, access-controlled messages.
+5. **Approved test payments:** specialist-reviewed funds flow, connected accounts, integer-pence booking snapshots/ledger, signed idempotent webhooks, refunds, reconciliation and payout records. No live payments without approval.
+6. **Operations:** booking inspection, disputes/support, two-way reviews and audit trails without ratings-driven bans or acceptance quotas.
+7. **Pilot readiness:** dependency remediation, privacy/retention/DPIA, legal/worker-status/substitution/insurance decisions, security review, backup/restore rehearsal and separate deployment approval.
+
+## Blockers and decisions
+
+| Item | Current position |
 | --- | --- |
-| Foundation | Mobile/admin/API workspaces, shared contracts, lint/typechecks/tests/build CI and safe local runtime defaults |
-| Discovery | Postcode-filtered synthetic cleaners, strict query and response validation, cancellation/timeout/retry |
-| Admin | Navy/teal dashboard skeleton, directory/filtering and expandable sample profiles |
-| Database | Prisma schema, initial migration, guarded synthetic seed and repeat-seed PostgreSQL CI |
-| Mobile journey | Welcome, fictional login/signup, guest access, role previews and session-only onboarding with cleaner-set rates/areas |
-| Visual slice, PR #14 | Shared cleaning icons across all current screens, C/sparkle mark, app/adaptive icons, native splash configuration, development composition preview and corrected Back routing |
-| Review evidence | Thirteen current browser/Android screenshots in docs/screenshots; screenshot capture is now part of AGENTS.md |
-| Safety records | Preliminary threat model, privacy/DPIA checklist, explicit synthetic-only and verification/payment gates |
+| Integration | Owner reviews every feature before merge into develop; main releases are separate |
+| Cloud development | 06:00 Africa/Harare, one-hour instruction budget; last checked 1 January: paused and requires user action. Do not assume tomorrow will run |
+| Repository enforcement | Branch protection and independent reviewer identity outstanding from the last check |
+| Mobile preview tooling | Phone Expo Go has updated to SDK 58 while this project uses SDK 55. Local native APK used for January UI checks |
+| Dependencies | Last explicit production audit, 31 December: 20 findings (8 high, 12 moderate). Not remediated in this UI slice; no force upgrades |
+| Provider/legal decisions | Auth provider, production hosting and approved legal/payment flows still need decisions/access |
 
-## Verification actually completed
-
-- Integrated lint, workspace typechecks and all 37 unit tests passed.
-- GitHub quality and PostgreSQL database checks passed on PR #14's safe-area code head 86a4ade.
-- Contracts/API/admin production builds passed; production Android JavaScript/Hermes export passed.
-- Expo native configuration introspection and isolated Android prebuild passed.
-- All four image assets passed dimension/alpha checks; the main app icon is opaque.
-- Physical Android Expo Go: welcome -> cleaner sample signup -> onboarding; login and guest -> customer discovery; launch preview Back -> workspace Back -> welcome passed.
-- Browser: navigation, profile expansion, verification placeholder, icons with labels and no page overflow at 1440x1100 and 390x844 passed.
-
-## Native Android verification completed
-
-The local arm64 release variant built successfully in 26m 2s (277 tasks) from a clean short-path checkout on drive D using JDK 17. It installed on the connected phone and cold-launched successfully. The final corrected build also passed in 9m 34s (316 tasks: 222 executed, 94 up-to-date), installed, and cold-launched in 1.636 seconds on a repeat run. The actual navy/aqua splash and following welcome screen were visually inspected and saved separately from the composition preview. The APK uses local development signing and is not a store release.
-
-Earlier failures were resolved without framework patches: JDK 17 avoids the Gradle/Foojay toolchain error, and short checkout/cache paths avoid Windows/Ninja's 260-character path limit. Changing the cache path also required resetting stale generated Ninja dependency files. The phone's screen recorder failed with encoder error -38; sequential ADB screenshots captured the real launch instead. An initial welcome-text assertion failed after the UI had moved on before the dump. After the final build, welcome heading/account-action assertions and login -> hardware Back -> welcome checks passed.
-
-Initial native screenshots exposed system-bar overlap on the welcome screen. The SDK-compatible safe-area provider/view correction in 86a4ade is built and visually verified on the connected phone: welcome and login content clear the top and bottom system bars. Lint, typechecks and all 37 tests pass. iOS launch, multiple launcher masks, TalkBack, large-font checks and native release API networking remain pending. See BRAND_LAUNCH.md and ANDROID_SMOKE.md for evidence and build steps.
-
-## Still to do, in delivery order
-
-1. Owner review of PR #14; address findings before integration. Complete remaining accessibility/device checks.
-2. Identity and server permissions: choose/document the auth adapter, secure login/recovery, customer/cleaner/admin roles and ownership tests. Current login/signup screens confer no authority.
-3. Persisted profiles and mock vetting: connect the database, protect edits, add an audited admin review queue, and exclude unapproved cleaners from real discovery. Preserve cleaner-controlled rates, areas and availability.
-4. Bookings: customer-selected cleaner, voluntary accept/decline, concurrency-safe slots, UK timezone rules and access-controlled messaging.
-5. Approved test payments: funds-flow decision, connected-account onboarding, integer-pence price snapshots/ledger, signed idempotent webhooks, refunds and reconciliation.
-6. Operations: booking/dispute tooling, two-way reviews and support processes without automatic acceptance/rating sanctions.
-7. Pilot gates: dependency remediation, privacy/retention/DPIA review, legal/worker-status/insurance decisions, accessibility/device QA, security review and backup/restore rehearsal. Deployment needs separate approval.
-
-## Automation and remaining decisions
-
-The configured cloud cadence is 06:00 Africa/Harare with a one-hour instruction budget. It was last observed paused and requiring user action on 31 December; a completed run marker exposed no readable result. Do not assume an upcoming run is active. The task prompt was updated on 31 December to point to merged PRs #11/#12 and current draft #14, read this handoff and inspect actual PR state; its paused state and one-hour budget were preserved. Normal future runs must create draft PRs, not merge.
-
-Branch protections and an independent reviewer identity remain outstanding from the last check. The 31 December npm audit --omit=dev reports 20 advisories (8 high, 12 moderate, zero critical). These include transitive Expo, Prisma and SVG dependencies; this is a dependency audit, not proof that every advisory is reachable in the app. Compatible remediation and validation remain outstanding; no force upgrades were applied. Real personal data, evidence-backed vetting, bookings and payments remain disabled. Legal/privacy/payment decisions are not approved by UI completion.
+The scheduler prompt was refreshed on 1 January to point to this handoff and the role/design revision; its paused state and budget were preserved. The scheduler reads this document before choosing work. Current next product slice after review: **identity/server permissions**, followed by persisted profiles and an isolated mock review queue. No actual vetting status, insurance or legal clearance is implied by completed UI.
