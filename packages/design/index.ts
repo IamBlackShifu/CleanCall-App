@@ -1,5 +1,12 @@
 /** Original CleanCall symbols. Icons supplement, never replace, labels. */
-export const colours = { navy: '#102d4e', teal: '#08777b', aqua: '#83ddd2', mist: '#f3f7fa', slate: '#526879' } as const;
+export const colours = { navy: '#0E3B66', teal: '#00C2C2', sky: '#29A3E3', white: '#FFFFFF', aqua: '#00C2C2', mist: '#F4F9FC', slate: '#526879' } as const;
+/** Vector adaptation of the owner's pin/drop/sparkle reference, 1 January 2027. */
+export const brandLayers = [
+  { d: 'M12 23C8 19.7 3 15.2 3 9.5a9 9 0 0 1 18 0C21 15.2 16 19.7 12 23Z', fill: colours.teal, stroke: 'none', strokeWidth: 0 },
+  { d: 'M12 .5a9 9 0 0 1 9 9c0 3-1.2 5.3-2.6 7.3-5.4 1.2-10.3-1.7-11-5.6C7 7.6 13.5 6.7 12 .5Z', fill: colours.sky, stroke: 'none', strokeWidth: 0 },
+  { d: 'M12 1C11 4.7 6.9 7.5 6.9 10.7a5.1 5.1 0 0 0 10.2 0C17.1 7.5 13 4.7 12 1Z', fill: 'none', stroke: colours.white, strokeWidth: 1.35 },
+  { d: 'M12 7.1c.4 2.3 1 2.9 3 3.3-2 .4-2.6 1-3 3.3-.4-2.3-1-2.9-3-3.3 2-.4 2.6-1 3-3.3Z', fill: colours.white, stroke: 'none', strokeWidth: 0 }
+] as const;
 export const iconPaths = {
   brand: 'M16 6a8 8 0 1 0 1 11 M18 2l1.2 3.8L23 7l-3.8 1.2L18 12l-1.2-3.8L13 7l3.8-1.2Z M9 11l.8 2.2L12 14l-2.2.8L9 17l-.8-2.2L6 14l2.2-.8Z',
   sparkle: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z M20 2v4 M18 4h4',

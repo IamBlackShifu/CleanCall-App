@@ -1,0 +1,29 @@
+# Customer and cleaner journeys
+
+Owner direction, 1 January 2027: separate the cleaner from the person seeking cleaning, with the supplied teal/sky/navy/white identity and Nunito 700 headings. This revises the ongoing design slice in draft PR #14; no integration is implied.
+
+## Behaviour
+
+- Start at a two-choice welcome: Find a cleaner or Work as a cleaner.
+- Each choice opens its own welcome, signup/login and workspace. Account type cannot be toggled inside a form or workspace.
+- Signup/login switching retains the selected journey and remounts the fictional form. Back returns to that role's start; Back again reaches the chooser. Leaving a workspace unmounts its session-only form/search state.
+- Only customers have guest discovery. The customer component contains search and sample profiles. CleanerWorkspace mounts onboarding and future availability information, and does not mount the discovery component or issue its requests.
+- Cleaners retain control of rates, service areas and voluntary future booking acceptance. Availability and bookings remain explicitly pending.
+
+## Boundaries
+
+Navigation is not an authentication or authorization boundary. The API remains synthetic and publicly callable on the configured local demo host. Account fields still accept fictional sample data only. Real role claims, ownership checks, account recovery, secure storage and authorization tests are pending server work. No real identities, payments, verification claims, database migrations or deployment were introduced.
+
+Nunito is bundled locally (Expo font package / SIL OFL); the dashboard hosts its own font file. No third-party font request is made by a running client. The logo is a vector adaptation of the supplied reference, shared across clients and native assets.
+
+## Verification checkpoint
+
+41 unit tests, lint and workspace typechecks passed. API and dashboard production builds passed. Four browser screenshots verify the updated dashboard at 1440x1100 and 390x844; assertions cover Nunito heading font, exact teal accent, navigation, profile disclosure, synthetic profiles and no narrow-page overflow. An initial browser timeout during concurrent builds passed on retry with a longer harness timeout.
+
+API dev startup originally failed because tsx did not load the decorator-enabled build tsconfig. The dev command now explicitly selects it; startup and /health returned successfully on an isolated test port. Compiled API continues serving the three fictional profiles on loopback 4001.
+
+Native build/device verification is in progress. Expo Go auto-updated to SDK 58, so the SDK 55 source is being verified in a local native release variant. Do not treat older brand-* screenshots as evidence for this revision.
+
+## Remaining
+
+Owner review, real authentication/server permissions, persisted profiles/mock review, availability and voluntary booking requests, approved payment flows, iOS, TalkBack/large-font checks, production HTTPS networking and dependency remediation.

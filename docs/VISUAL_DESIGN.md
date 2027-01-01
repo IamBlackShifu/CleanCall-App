@@ -1,20 +1,13 @@
-﻿# CleanCall visual direction
+# CleanCall visual direction - 1 January 2027
 
-Provisional implementation for owner visual review. Intended for UK domestic and commercial cleaning; this is a brand direction, not an industry certification.
+Owner-specified palette: Bright Teal #00C2C2, Sky Blue #29A3E3, Dark Navy #0E3B66 and Crisp White #FFFFFF. Mist and slate are neutral supporting colours; amber/red retain explicit pending/error meanings. Navy text is used on bright teal actions; bright accents are not small body text on white.
 
-- Navy #102D4E: brand, navigation, headings and corporate structure.
-- Teal #08777B: primary actions and interactive accents.
-- Aqua #83DDD2: decorative highlights on navy.
-- White and mist #F3F7FA: clean surfaces with generous spacing.
-- Slate #526879: supporting copy on light surfaces.
-- Amber: sample/pending notices. Red: errors. Status always includes text.
+Headings use Nunito Bold 700. Mobile bundles @expo-google-fonts/nunito through expo-font. The dashboard self-hosts the same static 700 font with next/font/local, with its SIL Open Font License alongside the asset. Neither client requests Google Fonts at runtime. Body copy uses a system sans-serif stack. Keep British English, GBP and UK postcode labels.
 
-Use consistent outline icons with rounded caps, 24px view boxes and visible text labels. The CleanCall mark combines a C-shaped sweep and cleaning sparkles. A spray bottle identifies the cleaner role, a house and office identify service contexts, and calendar, card and sliders identify their respective tasks. Verification navigation uses a review clipboard, not an approval badge.
+The shared vector mark adapts the owner's supplied pin/drop/sparkle reference. It is a code-native adaptation, not a claim of pixel-identical tracing of the supplied image. Teal/sky layers, white droplet outline and sparkle are shared by mobile, admin, favicon and generated launcher/splash assets. Monochrome launcher artwork uses the pin silhouette. Native splash is now white with the colour mark; older navy/C-mark screenshots are historical evidence.
 
-Use system sans-serif typography, clear hierarchy, British English, GBP prices and UK postcode labels. Avoid flag motifs, unsupported eco claims, certification badges and emoji navigation. Keep demo status visible. Both domestic and office use should feel welcome without implying services are live.
+Rounded outline task icons retain visible text labels. The cleaner role uses a spray bottle; customer contexts use home/office. Review icons never imply completed vetting. Initials identify fictional people.
 
-The shared @cleancall/design package owns original vector paths and core colours. Mobile uses react-native-svg; the dashboard uses inline SVG. All control icons accompany visible text and are hidden from assistive technology to avoid duplicate names. Keep initials for people, rather than replacing identity with equipment icons.
+One app has separate customer and cleaner entry, account and workspace journeys. An account form retains the selected journey; switching journeys requires returning to the chooser. This is navigation isolation, not server authorization. See ROLE_JOURNEYS.md.
 
-Native launch uses a navy background and aqua cleaning mark. No artificial startup delay or API dependency is introduced. A development-only launch composition preview is available for review in Expo Go; it is not evidence of native launch timing. See BRAND_LAUNCH.md.
-
-Owner direction: capture actual screenshots while testing UI and save them under docs/screenshots with descriptive feature/platform/state names. Check screenshots for private content before committing. Keep baseline evidence, and clearly label previews and untested platforms.
+Capture actual UI testing screenshots in docs/screenshots. Exclude private notifications and real personal data. Distinguish native launch evidence from composition previews and record untested platforms explicitly.

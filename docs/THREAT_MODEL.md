@@ -12,3 +12,7 @@ Scope: synthetic demo foundation and local mobile onboarding rehearsal, 30 Decem
 | Seed touches unintended data | Explicit opt-in, loopback-only dedicated demo schema, create-only transactional seed | Production migration policy and separate credentials |
 
 No payment or production identity boundary exists yet. Add authentication/session threats, evidence access, account recovery, audit integrity and booking-location minimisation when those modules are implemented. Historical dependency advisories remain unresolved until compatible fixes are verified.
+
+## Role-specific demo UI - 1 January 2027
+
+Customer and cleaner navigation are isolated and cleaner screens do not mount discovery. This is not an authorization control: role choice remains client-controlled and the synthetic API remains callable. Before real data, require authenticated server role/ownership checks independent of the chosen screen. Nunito is bundled/self-hosted, with no runtime Google Fonts requests.

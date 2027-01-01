@@ -11,7 +11,7 @@ export function OnboardingPreview() {
   return (
     <View style={styles.container}>
       <View style={styles.hero}>
-        <View style={styles.heroIcon}><Icon name="spray" size={32} colour="#83ddd2" /></View>
+        <View style={styles.heroIcon}><Icon name="spray" size={32} colour="#00C2C2" /></View>
         <Text style={styles.kicker}>FOR INDEPENDENT CLEANERS</Text>
         <Text style={styles.title}>Your work. Your terms.</Text>
         <Text style={styles.heroCopy}>Explore setting your own rate and coverage for home and office cleaning. You choose which requests to accept.</Text>
@@ -59,26 +59,26 @@ const styles = StyleSheet.create({
   heroIcon: { marginBottom: 14 },
   noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   container: { gap: 16 },
-  hero: { backgroundColor: '#102d4e', borderRadius: 20, padding: 23 },
-  kicker: { color: '#83ddd2', fontSize: 10, fontWeight: '800', letterSpacing: 1.5, marginBottom: 12 },
-  title: { color: '#fff', fontSize: 30, fontWeight: '800', lineHeight: 37, marginBottom: 14 },
+  hero: { backgroundColor: '#0E3B66', borderRadius: 20, padding: 23 },
+  kicker: { color: '#00C2C2', fontSize: 10, fontFamily: 'Nunito_700Bold', fontWeight: '700', letterSpacing: 1.5, marginBottom: 12 },
+  title: { color: '#fff', fontSize: 30, fontFamily: 'Nunito_700Bold', fontWeight: '700', lineHeight: 37, marginBottom: 14 },
   heroCopy: { color: '#d1e4ef', fontSize: 14, lineHeight: 22 },
   notice: { backgroundColor: '#fff9e9', borderColor: '#eadfbf', borderWidth: 1, borderRadius: 12, padding: 14 },
-  noticeTitle: { color: '#725a22', fontWeight: '800', fontSize: 14, marginBottom: 6 },
+  noticeTitle: { color: '#725a22', fontFamily: 'Nunito_700Bold', fontWeight: '700', fontSize: 14, marginBottom: 6 },
   noticeCopy: { color: '#725a22', fontSize: 13, lineHeight: 20 },
   card: { padding: 20, borderRadius: 16, backgroundColor: '#fff', borderColor: '#e0e8ee', borderWidth: 1 },
-  heading: { color: '#102d4e', fontWeight: '800', fontSize: 20, marginBottom: 12 },
+  heading: { color: '#0E3B66', fontFamily: 'Nunito_700Bold', fontWeight: '700', fontSize: 20, marginBottom: 12 },
   identity: { color: '#526879', fontSize: 13, marginBottom: 20 },
-  label: { color: '#102d4e', fontSize: 13, fontWeight: '700', marginBottom: 6 },
+  label: { color: '#0E3B66', fontSize: 13, fontFamily: 'Nunito_700Bold', fontWeight: '700', marginBottom: 6 },
   help: { color: '#526879', fontSize: 13, lineHeight: 20, marginBottom: 12 },
-  input: { borderColor: '#91a7b6', borderWidth: 1, borderRadius: 9, padding: 13, minHeight: 48, fontSize: 16, color: '#102d4e', backgroundColor: '#f3f7fa', marginBottom: 16 },
+  input: { borderColor: '#91a7b6', borderWidth: 1, borderRadius: 9, padding: 13, minHeight: 48, fontSize: 16, color: '#0E3B66', backgroundColor: '#F4F9FC', marginBottom: 16 },
   invalid: { borderColor: '#a12f32' },
   error: { color: '#a12f32', fontSize: 13, lineHeight: 20, marginBottom: 16 },
-  primary: { flexDirection: 'row', justifyContent: 'center', gap: 8, backgroundColor: '#08777b', borderRadius: 10, padding: 16, minHeight: 48, alignItems: 'center', marginTop: 4 },
-  primaryText: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  primary: { flexDirection: 'row', justifyContent: 'center', gap: 8, backgroundColor: '#0E3B66', borderRadius: 10, padding: 16, minHeight: 48, alignItems: 'center', marginTop: 4 },
+  primaryText: { color: '#fff', fontFamily: 'Nunito_700Bold', fontWeight: '700', fontSize: 14 },
   secondary: { minHeight: 48, alignItems: 'center', justifyContent: 'center', padding: 12, marginTop: 8 },
-  secondaryText: { color: '#08777b', fontWeight: '700', fontSize: 14 },
-  summary: { backgroundColor: '#f3f7fa', padding: 16, borderRadius: 12, marginBottom: 16 },
-  rate: { color: '#102d4e', fontSize: 24, fontWeight: '800', marginBottom: 20 },
-  value: { color: '#102d4e', fontSize: 16 }
+  secondaryText: { color: '#0E3B66', fontFamily: 'Nunito_700Bold', fontWeight: '700', fontSize: 14 },
+  summary: { backgroundColor: '#F4F9FC', padding: 16, borderRadius: 12, marginBottom: 16 },
+  rate: { color: '#0E3B66', fontSize: 24, fontFamily: 'Nunito_700Bold', fontWeight: '700', marginBottom: 20 },
+  value: { color: '#0E3B66', fontSize: 16 }
 });

@@ -14,7 +14,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-foreground.png",
         "monochromeImage": "./assets/adaptive-monochrome.png",
-        "backgroundColor": "#102d4e"
+        "backgroundColor": "#FFFFFF"
       }
     },
     "experiments": {
@@ -25,16 +25,17 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#102d4e",
+          "backgroundColor": "#FFFFFF",
           "image": "./assets/splash-mark.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#102d4e",
+            "backgroundColor": "#FFFFFF",
             "image": "./assets/splash-mark.png"
           }
         }
-      ]
+      ],
+      "expo-font"
     ]
   }
 }

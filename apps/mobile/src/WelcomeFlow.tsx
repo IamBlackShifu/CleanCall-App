@@ -1,5 +1,5 @@
 import { SafeAreaProvider, SafeAreaView, initialWindowMetrics } from 'react-native-safe-area-context';
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useReducer, useState, type ReactNode } from "react";
 import {
   BackHandler,
   KeyboardAvoidingView,
@@ -13,6 +13,9 @@ import {
   View,
 } from "react-native";
 import App from "../App";
+import { useFonts, Nunito_700Bold } from '@expo-google-fonts/nunito';
+import { CleanerWorkspace } from './CleanerWorkspace';
+import { initialJourney, journeyReducer } from './journey';
 import { Icon } from "./Icon";
 import { colours as brandColours } from "@cleancall/design";
 import {
@@ -27,49 +30,44 @@ import {
 
 const colours = { ...brandColours, border: "#dce7eb", white: "#ffffff" };
 
-type Route = "welcome" | AccountScreen | "workspace";
-
 export default function WelcomeFlow() {
+  const [fontsLoaded, fontError] = useFonts({ Nunito_700Bold });
+  // Bundled font only: no network dependency. Fall back if native font loading fails.
+  if (!fontsLoaded && !fontError) return <View style={{ flex: 1, backgroundColor: colours.white }} />;
   return <SafeAreaProvider initialMetrics={initialWindowMetrics}><WelcomeRoutes /></SafeAreaProvider>;
 }
 
 function WelcomeRoutes() {
-  const [route, setRoute] = useState<Route>("welcome");
-  const [role, setRole] = useState<PreviewRole>("customer");
+  const [journey, dispatch] = useReducer(journeyReducer, initialJourney);
+  const back = () => dispatch({ type: 'back' });
   useEffect(() => {
-    if (route === "welcome" || route === "workspace") return;
-    const subscription = BackHandler.addEventListener(
-      "hardwareBackPress",
-      () => {
-        setRoute("welcome");
-        return true;
-      },
-    );
+    if (journey.screen === 'choose' || journey.screen === 'workspace') return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => { dispatch({ type: 'back' }); return true; });
     return () => subscription.remove();
-  }, [route]);
-  function enter(nextRole: PreviewRole) {
-    setRole(nextRole);
-    setRoute("workspace");
-  }
-  if (route === "workspace")
-    return <App initialMode={role} onExit={() => setRoute("welcome")} />;
-  if (route === "welcome")
-    return (
-      <Welcome
-        onLogin={() => setRoute("login")}
-        onSignup={() => setRoute("signup")}
-        onGuest={() => enter("customer")}
-      />
-    );
-  return (
-    <AccountPage
-      key={route}
-      screen={route}
-      onBack={() => setRoute("welcome")}
-      onSwitch={() => setRoute(route === "login" ? "signup" : "login")}
-      onContinue={enter}
-    />
-  );
+  }, [journey.screen]);
+  if (journey.screen === 'choose') return <ChooseJourney onChoose={role => dispatch({ type: 'choose', role })} />;
+  if (journey.screen === 'workspace') return journey.role === 'customer' ? <App onExit={back} /> : <CleanerWorkspace onExit={back} />;
+  if (journey.screen === 'entry') return <Welcome role={journey.role} onBack={back} onLogin={() => dispatch({ type: 'account', screen: 'login' })} onSignup={() => dispatch({ type: 'account', screen: 'signup' })} onGuest={() => dispatch({ type: 'guest' })} />;
+  return <AccountPage key={`${journey.role}-${journey.screen}`} role={journey.role} screen={journey.screen} onBack={back} onSwitch={() => dispatch({ type: 'account', screen: journey.screen === 'login' ? 'signup' : 'login' })} onContinue={() => dispatch({ type: 'enter' })} />;
+}
+
+function ChooseJourney({ onChoose }: { onChoose: (role: PreviewRole) => void }) {
+  return <SafeAreaView style={styles.chooseSafe}>
+    <StatusBar barStyle="dark-content" />
+    <ScrollView contentContainerStyle={styles.chooseContent}>
+      <Brand />
+      <View style={styles.chooseArtwork}><Icon name="brand" size={104} /></View>
+      <Text style={styles.accountKicker}>CLEAN SPACES. SIMPLE CONNECTIONS.</Text>
+      <Text accessibilityRole="header" style={styles.chooseTitle}>Your clean.{'\n'}Your choice.</Text>
+      <Text style={styles.chooseCopy}>A cleaner space or your next chapter in cleaning. Where would you like to start?</Text>
+      {(['customer', 'cleaner'] as const).map(role => <Pressable key={role} accessibilityRole="button" onPress={() => onChoose(role)} style={[styles.journeyCard, role === 'cleaner' && styles.cleanerJourney]}>
+        <View style={styles.journeyIcon}><Icon name={role === 'customer' ? 'home' : 'spray'} size={28} colour={colours.navy} /></View>
+        <View style={styles.journeyText}><Text style={styles.journeyTitle}>{role === 'customer' ? 'Find a cleaner' : 'Work as a cleaner'}</Text><Text style={styles.journeyCopy}>{role === 'customer' ? 'Choose cleaning for your home or workplace.' : 'Build your profile. Set your own terms.'}</Text></View>
+        <Icon name="arrow" colour={colours.navy} />
+      </Pressable>)}
+      <Text style={styles.chooseFoot}>Development preview / No live bookings</Text>
+    </ScrollView>
+  </SafeAreaView>;
 }
 
 function Brand({ large = false }: { large?: boolean }) {
@@ -80,7 +78,7 @@ function Brand({ large = false }: { large?: boolean }) {
       </View>
       <View>
         <Text style={[styles.brand, large && styles.brandLight]}>
-          CleanCall
+          <Text style={{ color: colours.teal }}>Clean</Text>Call
         </Text>
         <Text style={[styles.brandSub, large && styles.brandSubLight]}>
           A cleaner way to connect
@@ -91,10 +89,14 @@ function Brand({ large = false }: { large?: boolean }) {
 }
 
 function Welcome({
+  role,
+  onBack,
   onLogin,
   onSignup,
   onGuest,
 }: {
+  role: PreviewRole;
+  onBack: () => void;
   onLogin: () => void;
   onSignup: () => void;
   onGuest: () => void;
@@ -103,6 +105,7 @@ function Welcome({
     <SafeAreaView style={styles.welcomeSafe}>
       <StatusBar barStyle="light-content" backgroundColor={colours.navy} />
       <ScrollView contentContainerStyle={styles.welcomeContent}>
+        <Pressable onPress={onBack} accessibilityRole="button" style={styles.entryBack}><Icon name="arrowLeft" colour={colours.white} /><Text style={styles.entryBackText}>Choose your journey</Text></Pressable>
         <Brand large />
         <View
           style={styles.art}
@@ -127,27 +130,26 @@ function Welcome({
         <View style={styles.welcomeCopy}>
           <Text style={styles.kicker}>CLEAN SPACES. SIMPLE CONNECTIONS.</Text>
           <Text accessibilityRole="header" style={styles.welcomeTitle}>
-            A fresh start.
+            {role === "customer" ? "A fresh start." : "Your work. Your way."}
           </Text>
           <Text style={styles.welcomeDescription}>
-            Find a cleaner you choose, or build your own independent cleaning
-            business. One simple place to connect.
+            {role === "customer" ? "Find an independent cleaner for your home or workplace. You choose who is right for you." : "Choose your rates, service areas and the work you accept. Start with your cleaner profile."}
           </Text>
         </View>
         <View style={styles.welcomeActions}>
           <Action
-            title="Create an account"
+            title={role === "customer" ? "Create a customer account" : "Create a cleaner account"}
             onPress={onSignup}
             variant="light"
           />
-          <Action title="Log in" onPress={onLogin} variant="outlineLight" />
-          <Pressable
+          <Action title={role === "customer" ? "Customer log in" : "Cleaner log in"} onPress={onLogin} variant="outlineLight" />
+          {role === "customer" && <Pressable
             onPress={onGuest}
             accessibilityRole="button"
             style={styles.guest}
           >
-            <Text style={styles.guestText}>Explore the demo as a guest</Text>
-          </Pressable>
+            <Text style={styles.guestText}>Explore customer demo</Text>
+          </Pressable>}
         </View>
         <Text style={styles.welcomeFoot}>
           DEVELOPMENT PREVIEW · NO LIVE BOOKINGS
@@ -158,18 +160,19 @@ function Welcome({
 }
 
 function AccountPage({
+  role,
   screen,
   onBack,
   onSwitch,
   onContinue,
 }: {
+  role: PreviewRole;
   screen: AccountScreen;
   onBack: () => void;
   onSwitch: () => void;
   onContinue: (role: PreviewRole) => void;
 }) {
   const signup = screen === "signup";
-  const [role, setRole] = useState<PreviewRole>("customer");
   const [fields, setFields] = useState<AccountFields>({
     ...emptyAccountFields,
   });
@@ -202,7 +205,7 @@ function AccountPage({
           <View style={styles.topRow}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Back to welcome"
+              accessibilityLabel="Back to your journey"
               onPress={onBack}
               style={styles.back}
             >
@@ -217,45 +220,14 @@ function AccountPage({
             {signup ? "LET’S GET STARTED" : "GOOD TO SEE YOU"}
           </Text>
           <Text accessibilityRole="header" style={styles.accountTitle}>
-            {signup ? "Create your account" : "Welcome back"}
+            {signup ? `Create your ${role} account` : `${role === "customer" ? "Customer" : "Cleaner"} log in`}
           </Text>
           <Text style={styles.accountSubtitle}>
             {signup
-              ? "Choose how you want to use CleanCall."
+              ? "Your account belongs to this journey."
               : "Log in to explore your CleanCall experience."}
           </Text>
-          <View
-            style={styles.roles}
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Account type"
-          >
-            {(["customer", "cleaner"] as const).map((option) => (
-              <Pressable
-                key={option}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: role === option }}
-                onPress={() => {
-                  setRole(option);
-                  setFields({ ...emptyAccountFields });
-                  setErrors({});
-                }}
-                style={[styles.role, role === option && styles.roleSelected]}
-              >
-                <Icon name={option === "customer" ? "home" : "spray"} size={24} />
-                <Text
-                  style={[
-                    styles.roleText,
-                    role === option && styles.roleSelectedText,
-                  ]}
-                >
-                  {option === "customer" ? "Find a cleaner" : "I’m a cleaner"}
-                </Text>
-                <Text style={styles.roleCaption}>
-                  {option === "customer" ? "Customer" : "Independent"}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+          <View style={styles.roleBanner}><Icon name={role === 'customer' ? 'home' : 'spray'} colour={colours.navy} /><Text style={styles.roleBannerText}>{role === 'customer' ? 'Customer space / Find your cleaner' : 'Cleaner space / Your independent business'}</Text></View>
           <View style={styles.form}>
             <View style={styles.demoNotice}>
               <Text style={styles.demoNoticeTitle}>
@@ -429,17 +401,33 @@ function Action({
       <Text
         style={[
           styles.actionText,
-          variant === "light" && styles.actionTextDark,
+          variant !== "outlineLight" && styles.actionTextDark,
         ]}
       >
         {title}
       </Text>
-      <Icon name="arrow" size={20} colour={variant === "light" ? colours.navy : colours.white} />
+      <Icon name="arrow" size={20} colour={variant === "outlineLight" ? colours.white : colours.navy} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  chooseSafe: { flex: 1, backgroundColor: colours.white },
+  chooseContent: { flexGrow: 1, padding: 24, maxWidth: 560, width: '100%', alignSelf: 'center' },
+  chooseArtwork: { alignItems: 'center', paddingVertical: 24 },
+  chooseTitle: { fontFamily: 'Nunito_700Bold', fontSize: 40, lineHeight: 46, color: colours.navy, marginBottom: 12 },
+  chooseCopy: { color: colours.slate, fontSize: 15, lineHeight: 23, marginBottom: 24 },
+  journeyCard: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colours.teal, borderRadius: 20, padding: 18, minHeight: 116, marginBottom: 14 },
+  cleanerJourney: { backgroundColor: '#EAF6FD', borderWidth: 2, borderColor: colours.sky },
+  journeyIcon: { backgroundColor: '#FFFFFFB3', borderRadius: 14, padding: 10 },
+  journeyText: { flex: 1 },
+  journeyTitle: { fontFamily: 'Nunito_700Bold', color: colours.navy, fontSize: 20, marginBottom: 6 },
+  journeyCopy: { color: colours.navy, fontSize: 13, lineHeight: 19 },
+  chooseFoot: { color: colours.slate, textAlign: 'center', fontSize: 11, marginTop: 20 },
+  entryBack: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, marginBottom: 12 },
+  entryBackText: { color: colours.white, fontSize: 13 },
+  roleBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 15, borderRadius: 12, backgroundColor: '#EAF6FD', marginBottom: 20 },
+  roleBannerText: { flex: 1, color: colours.navy, fontFamily: 'Nunito_700Bold', fontWeight: '700', lineHeight: 20 },
   flex: { flex: 1 },
   safe: { flex: 1, backgroundColor: colours.mist },
   welcomeSafe: { flex: 1, backgroundColor: colours.navy },
@@ -474,14 +462,14 @@ const styles = StyleSheet.create({
   brand: {
     color: colours.navy,
     fontSize: 21,
-    fontWeight: "800",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     letterSpacing: -0.7,
   },
   brandLight: { color: colours.white, fontSize: 25 },
   brandSub: { color: colours.slate, fontSize: 10, marginTop: 2 },
   brandSubLight: { color: "#c7dce7" },
   art: {
-    height: 240,
+    height: 180,
     justifyContent: "center",
     alignItems: "center",
     overflow: "hidden",
@@ -489,16 +477,16 @@ const styles = StyleSheet.create({
   },
   orbitOuter: {
     position: "absolute",
-    width: 236,
-    height: 236,
+    width: 176,
+    height: 176,
     borderColor: "#315676",
     borderWidth: 1,
     borderRadius: 118,
   },
   orbitInner: {
     position: "absolute",
-    width: 184,
-    height: 184,
+    width: 140,
+    height: 140,
     borderColor: "#315676",
     borderWidth: 1,
     borderRadius: 92,
@@ -542,7 +530,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: colours.aqua,
+    backgroundColor: colours.teal,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -551,15 +539,15 @@ const styles = StyleSheet.create({
     color: colours.aqua,
     letterSpacing: 1.8,
     fontSize: 11,
-    fontWeight: "800",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     marginBottom: 12,
   },
   welcomeTitle: {
-    fontSize: 46,
-    lineHeight: 51,
+    fontSize: 40,
+    lineHeight: 47,
     letterSpacing: -2,
     color: colours.white,
-    fontWeight: "900",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     marginBottom: 14,
   },
   welcomeDescription: { color: "#d1e4ef", fontSize: 16, lineHeight: 25 },
@@ -574,19 +562,19 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: colours.teal,
   },
-  actionLight: { backgroundColor: colours.aqua },
+  actionLight: { backgroundColor: colours.teal },
   actionOutline: {
     backgroundColor: "transparent",
     borderWidth: 1,
     borderColor: "#87a8bd",
   },
-  actionText: { fontSize: 15, fontWeight: "800", color: colours.white },
+  actionText: { fontSize: 15, fontFamily: 'Nunito_700Bold', fontWeight: '700', color: colours.white },
   actionTextDark: { color: colours.navy },
   pressed: { opacity: 0.75 },
   guest: { minHeight: 48, justifyContent: "center", alignItems: "center" },
   guestText: {
     color: "#c7dce7",
-    fontWeight: "700",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     fontSize: 13,
     textDecorationLine: "underline",
   },
@@ -627,18 +615,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     borderRadius: 7,
   },
-  demoPillText: { fontSize: 10, color: "#795a20", fontWeight: "900" },
+  demoPillText: { fontSize: 10, color: "#795a20", fontFamily: 'Nunito_700Bold', fontWeight: '700' },
   accountKicker: {
-    color: colours.teal,
+    color: colours.navy,
     fontSize: 11,
-    fontWeight: "900",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     letterSpacing: 1.6,
     marginBottom: 9,
   },
   accountTitle: {
     color: colours.navy,
     fontSize: 35,
-    fontWeight: "900",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     letterSpacing: -1.25,
     marginBottom: 8,
   },
@@ -664,7 +652,7 @@ const styles = StyleSheet.create({
     padding: 12,
     backgroundColor: "#e5f5f2",
   },
-  roleText: { color: colours.navy, fontSize: 13, fontWeight: "800" },
+  roleText: { color: colours.navy, fontSize: 13, fontFamily: 'Nunito_700Bold', fontWeight: '700' },
   roleSelectedText: { color: "#075e61" },
   roleCaption: { fontSize: 11, marginTop: 5, color: colours.slate },
   form: {
@@ -680,7 +668,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#edf7f5",
     marginBottom: 20,
   },
-  demoNoticeTitle: { fontSize: 13, color: "#14615d", fontWeight: "800" },
+  demoNoticeTitle: { fontSize: 13, color: "#14615d", fontFamily: 'Nunito_700Bold', fontWeight: '700' },
   demoNoticeCopy: {
     color: "#365c60",
     fontSize: 12,
@@ -691,14 +679,14 @@ const styles = StyleSheet.create({
   fillText: {
     color: "#08666a",
     fontSize: 13,
-    fontWeight: "800",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     textDecorationLine: "underline",
   },
   field: { marginBottom: 16 },
   fieldLabel: {
     color: colours.navy,
     fontSize: 13,
-    fontWeight: "800",
+    fontFamily: 'Nunito_700Bold', fontWeight: '700',
     marginBottom: 8,
   },
   inputRow: {
@@ -725,7 +713,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  eyeText: { color: colours.teal, fontWeight: "800", fontSize: 12 },
+  eyeText: { color: colours.navy, fontFamily: 'Nunito_700Bold', fontWeight: '700', fontSize: 12 },
   errorText: { color: "#a12f32", fontSize: 12, lineHeight: 18, marginTop: 6 },
   recovery: {
     color: colours.slate,
@@ -748,7 +736,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 5,
   },
-  switchLink: { color: colours.teal, fontSize: 13, fontWeight: "900" },
+  switchLink: { color: colours.navy, fontSize: 13, fontFamily: 'Nunito_700Bold', fontWeight: '700' },
   footer: {
     textAlign: "center",
     color: colours.slate,

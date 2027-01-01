@@ -1,21 +1,22 @@
 import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { colours, iconPaths } from '../packages/design/index';
+import { brandLayers, colours } from '../packages/design/index';
 
 // Render the same original vector used by the UI. Adaptive foreground stays inside the safe zone.
-function svg(size: number, extent: number, background: boolean, stroke: string = colours.aqua) {
+function svg(size: number, extent: number, background: boolean, monochrome = false) {
   const margin = (size - extent) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${background ? `<rect width="${size}" height="${size}" fill="${colours.navy}"/>` : ''}<g transform="translate(${margin} ${margin}) scale(${extent / 24})" fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths.brand}"/></g></svg>`;
+  const paths = monochrome ? `<path d="${brandLayers[0].d}" fill="#fff"/>` : brandLayers.map(layer => `<path d="${layer.d}" fill="${layer.fill}" stroke="${layer.stroke}" stroke-width="${layer.strokeWidth}"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${background ? `<rect width="${size}" height="${size}" fill="${colours.white}"/>` : ''}<g transform="translate(${margin} ${margin}) scale(${extent / 24})" stroke-linecap="round" stroke-linejoin="round">${paths}</g></svg>`;
 }
 async function main() {
   await mkdir('apps/mobile/assets', { recursive: true });
-  for (const [name, size, extent, background, stroke] of [
-    ['icon', 1024, 640, true, colours.aqua],
-    ['adaptive-foreground', 1024, 576, false, colours.aqua],
-    ['adaptive-monochrome', 1024, 576, false, '#ffffff'],
-    ['splash-mark', 512, 448, false, colours.aqua]
+  for (const [name, size, extent, background, monochrome] of [
+    ['icon', 1024, 640, true, false],
+    ['adaptive-foreground', 1024, 576, false, false],
+    ['adaptive-monochrome', 1024, 576, false, true],
+    ['splash-mark', 512, 448, false, false]
   ] as const) {
-    const render = sharp(Buffer.from(svg(size, extent, background, stroke)));
+    const render = sharp(Buffer.from(svg(size, extent, background, monochrome)));
     if (background) render.removeAlpha();
     await render.png().toFile(`apps/mobile/assets/${name}.png`);
   }

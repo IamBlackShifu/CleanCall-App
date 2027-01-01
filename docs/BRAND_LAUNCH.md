@@ -1,5 +1,7 @@
 # Cleaning identity and launch screen
 
+Historical verification below covers the December artwork. The owner's 1 January palette, Nunito and pin/drop/sparkle revision is tracked in ROLE_JOURNEYS.md and VISUAL_DESIGN.md; journey-* screenshots identify the updated UI.
+
 Branch: feat/cleaning-brand-launch, PR #14. The owner merged PRs #11 and #12 while this work was in progress. The feature now incorporates reviewed develop at db5ceb5 and preserves the welcome, sample login/signup and onboarding flows.
 
 ## Behaviour

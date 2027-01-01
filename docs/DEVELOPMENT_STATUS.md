@@ -1,10 +1,18 @@
-# CleanCall development status - 31 December 2026
+# CleanCall development status - 1 January 2027
 
 ## Where we are
 
 Engineering foundation and M2 interface previews are implemented with synthetic data. This is not an authenticated or bookable marketplace. The API still serves fictional discovery fixtures; the PostgreSQL schema/seed is not connected to live profile editing.
 
-Reviewed develop is db5ceb5, including the previous foundation backlog, cleaner onboarding PR #11 and welcome/account preview PR #12. PR #14 (feat/cleaning-brand-launch) incorporates that base and adds the shared cleaning identity and native launch assets. It remains for owner review; this agent has not merged it, released to main or deployed.
+Reviewed develop is db5ceb5, including the previous foundation backlog, cleaner onboarding PR #11 and welcome/account preview PR #12. PR #14 (feat/cleaning-brand-launch) incorporates that base and adds the shared cleaning identity and native launch assets. The owner revised this ongoing slice on 1 January: separate customer/cleaner journeys, bright teal/sky/navy/white, Nunito Bold 700 and a pin/drop/sparkle reference. Implementation now includes those changes; it remains for owner review. No merge, main release or deployment by this agent.
+
+## Current slice - 1 January
+
+Separate chooser, role-specific welcome/account routes and distinct customer discovery / cleaner onboarding components are implemented. Cleaner screens do not mount discovery or fetch its profiles. Guest access belongs only to the customer journey. This is UI isolation, not server authorization. Details and current screenshots: ROLE_JOURNEYS.md.
+
+The requested palette and locally bundled Nunito 700 are applied across mobile/admin, and a vector adaptation of the supplied mark regenerates the icon/splash assets. Latest lint, typechecks, 41 unit tests, API/admin builds, four browser states and asset metadata checks pass. The native APK rebuild and device screenshots are in progress. The API dev command also now selects its decorator-enabled TypeScript config; startup and health were verified.
+
+The sections below retain prior verification history; brand-* screenshots and 31 December native timing describe the previous artwork. New journey-* evidence identifies this revision.
 
 ## Done
 
@@ -31,7 +39,7 @@ Reviewed develop is db5ceb5, including the previous foundation backlog, cleaner 
 
 ## Native Android verification completed
 
-The local arm64 release variant built successfully in 26m 2s (277 tasks) from a clean short-path checkout on drive D using JDK 17. It installed on the connected phone and cold-launched successfully; The final corrected build also passed in 9m 34s (316 tasks: 222 executed, 94 up-to-date), installed, and cold-launched in 1.636 seconds on a repeat run. The actual navy/aqua splash and following welcome screen were visually inspected and saved separately from the composition preview. The APK uses local development signing and is not a store release.
+The local arm64 release variant built successfully in 26m 2s (277 tasks) from a clean short-path checkout on drive D using JDK 17. It installed on the connected phone and cold-launched successfully. The final corrected build also passed in 9m 34s (316 tasks: 222 executed, 94 up-to-date), installed, and cold-launched in 1.636 seconds on a repeat run. The actual navy/aqua splash and following welcome screen were visually inspected and saved separately from the composition preview. The APK uses local development signing and is not a store release.
 
 Earlier failures were resolved without framework patches: JDK 17 avoids the Gradle/Foojay toolchain error, and short checkout/cache paths avoid Windows/Ninja's 260-character path limit. Changing the cache path also required resetting stale generated Ninja dependency files. The phone's screen recorder failed with encoder error -38; sequential ADB screenshots captured the real launch instead. An initial welcome-text assertion failed after the UI had moved on before the dump. After the final build, welcome heading/account-action assertions and login -> hardware Back -> welcome checks passed.
 
