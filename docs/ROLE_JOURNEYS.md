@@ -42,3 +42,7 @@ Owner review, real authentication/server permissions, persisted profiles/mock re
 - [Narrow dashboard](screenshots/journey-admin-narrow.png)
 - [Expanded admin profile](screenshots/journey-admin-profile.png)
 - [Admin verification placeholder](screenshots/journey-admin-verification-placeholder.png)
+
+## Onboarding layout revision
+
+The January light-surface refactor supersedes the earlier chooser/entry layout. Shared tokens and components remove the duplicate mark, tighten spacing, align controls and standardize the footer without changing the route reducer. See [onboarding polish and current screenshots](ONBOARDING_POLISH.md).

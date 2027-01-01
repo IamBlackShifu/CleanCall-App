@@ -11,3 +11,7 @@ Rounded outline task icons retain visible text labels. The cleaner role uses a s
 One app has separate customer and cleaner entry, account and workspace journeys. An account form retains the selected journey; switching journeys requires returning to the chooser. This is navigation isolation, not server authorization. See ROLE_JOURNEYS.md.
 
 Capture actual UI testing screenshots in docs/screenshots. Exclude private notifications and real personal data. Distinguish native launch evidence from composition previews and record untested platforms explicitly.
+
+## Onboarding layout revision
+
+The January light-surface refactor supersedes the earlier chooser/entry layout. Shared tokens and components remove the duplicate mark, tighten spacing, align controls and standardize the footer without changing the route reducer. See [onboarding polish and current screenshots](ONBOARDING_POLISH.md).

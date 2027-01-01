@@ -17,14 +17,18 @@ Reviewed develop is db5ceb5 (including PRs #11 and #12). Current work is on feat
 | Cleaner journey | Dedicated entry/account flow and separate onboarding workspace; cleaner-set rates and areas | Session-only sample data; no live application or work allocation |
 | Journey separation | Role retained between signup/login; no role toggle inside accounts/workspaces; Back returns to that journey | UI separation only, not server authorization |
 | Identity/design | #00C2C2 teal, #29A3E3 sky, #0E3B66 navy and white; Nunito Bold 700; vector adaptation of supplied pin/drop/sparkle mark | Owner visual review pending |
+| Onboarding polish | Compact single header, consistent light role/entry screens, shared controls/tokens, AA text colours and identical safe-area footer | Owner review and broader accessibility/device QA pending |
 | Native assets | Regenerated app/adaptive/monochrome icons and white splash; Android system-bar safe areas | iOS/other device masks not verified |
 | Admin dashboard | Responsive skeleton, fictional cleaner directory/filtering, expandable profiles, labelled navigation icons | Vetting/bookings/payments screens remain placeholders |
 | API | Validated synthetic discovery, local-only safe defaults; dev watcher tsconfig corrected | Not connected to real profile storage/auth |
 | Database | Prisma schema, migration and guarded repeatable fictional seed with CI | Schema is not integrated into profile editing/discovery |
 | Documentation | Design guide, role journeys, threat model, privacy checklist, native build notes and screenshot evidence | Legal/privacy/payment reviews remain open |
 
+Latest UI revision: [onboarding polish, executed checks and screenshots](ONBOARDING_POLISH.md). Navigation and existing routes remain intact.
+
 ## What was verified
 
+- Onboarding polish: mobile typecheck, repository lint and all 19 mobile tests passed; native rebuild passed in 2m 39s, installed and both role journeys passed on the phone. Updated onboarding-* screenshots supersede the earlier mobile layout evidence.
 - **41 unit tests passed**, including four journey-isolation tests. Lint and all workspace typechecks passed.
 - GitHub quality and PostgreSQL database checks passed on January feature commit add77f4.
 - API and admin production builds passed. Corrected API development startup and /health passed on an isolated local port.
@@ -34,7 +38,7 @@ Reviewed develop is db5ceb5 (including PRs #11 and #12). Current work is on feat
 - Physical phone navigation passed: cleaner signup -> cleaner workspace; cleaner login/signup retains cleaner role; customer login -> customer workspace; customer-only guest path; hardware Back returns through the correct entry to the chooser.
 - Final UI polish found during device testing: cleaner-specific empty-field examples and visible postcode placeholder text are implemented. The final APK refresh also built successfully in 2m 48s (17 tasks executed, 299 up-to-date), installed and cold-launched. Refreshed screenshots confirm both corrections. Only the Nunito 700 face is bundled, avoiding unused font weights.
 
-Twelve current screenshots are saved and inspected (eight native mobile states, four browser states). Current evidence: [ROLE_JOURNEYS.md](ROLE_JOURNEYS.md) and journey-* files in [screenshots](screenshots). Earlier brand-* images and December native build timing are historical, retained separately in [BRAND_LAUNCH.md](BRAND_LAUNCH.md).
+The previous journey/design checkpoint has twelve screenshots saved and inspected (eight native mobile states, four browser states). Current evidence: [ROLE_JOURNEYS.md](ROLE_JOURNEYS.md) and journey-* files in [screenshots](screenshots). Earlier brand-* images and December native build timing are historical, retained separately in [BRAND_LAUNCH.md](BRAND_LAUNCH.md).
 
 ## What is still pending - delivery order
 

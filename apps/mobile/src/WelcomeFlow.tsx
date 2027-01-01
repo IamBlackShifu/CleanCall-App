@@ -18,6 +18,8 @@ import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 import { CleanerWorkspace } from './CleanerWorkspace';
 import { initialJourney, journeyReducer } from './journey';
 import { Icon } from "./Icon";
+import { Action, Brand } from "./onboarding/Primitives";
+import { ChooseJourney, Welcome } from "./onboarding/Screens";
 import { colours as brandColours } from "@cleancall/design";
 import {
   type AccountErrors,
@@ -50,114 +52,6 @@ function WelcomeRoutes() {
   if (journey.screen === 'workspace') return journey.role === 'customer' ? <App onExit={back} /> : <CleanerWorkspace onExit={back} />;
   if (journey.screen === 'entry') return <Welcome role={journey.role} onBack={back} onLogin={() => dispatch({ type: 'account', screen: 'login' })} onSignup={() => dispatch({ type: 'account', screen: 'signup' })} onGuest={() => dispatch({ type: 'guest' })} />;
   return <AccountPage key={`${journey.role}-${journey.screen}`} role={journey.role} screen={journey.screen} onBack={back} onSwitch={() => dispatch({ type: 'account', screen: journey.screen === 'login' ? 'signup' : 'login' })} onContinue={() => dispatch({ type: 'enter' })} />;
-}
-
-function ChooseJourney({ onChoose }: { onChoose: (role: PreviewRole) => void }) {
-  return <SafeAreaView style={styles.chooseSafe}>
-    <StatusBar barStyle="dark-content" />
-    <ScrollView contentContainerStyle={styles.chooseContent}>
-      <Brand />
-      <View style={styles.chooseArtwork}><Icon name="brand" size={104} /></View>
-      <Text style={styles.accountKicker}>CLEAN SPACES. SIMPLE CONNECTIONS.</Text>
-      <Text accessibilityRole="header" style={styles.chooseTitle}>Your clean.{'\n'}Your choice.</Text>
-      <Text style={styles.chooseCopy}>A cleaner space or your next chapter in cleaning. Where would you like to start?</Text>
-      {(['customer', 'cleaner'] as const).map(role => <Pressable key={role} accessibilityRole="button" onPress={() => onChoose(role)} style={[styles.journeyCard, role === 'cleaner' && styles.cleanerJourney]}>
-        <View style={styles.journeyIcon}><Icon name={role === 'customer' ? 'home' : 'spray'} size={28} colour={colours.navy} /></View>
-        <View style={styles.journeyText}><Text style={styles.journeyTitle}>{role === 'customer' ? 'Find a cleaner' : 'Work as a cleaner'}</Text><Text style={styles.journeyCopy}>{role === 'customer' ? 'Choose cleaning for your home or workplace.' : 'Build your profile. Set your own terms.'}</Text></View>
-        <Icon name="arrow" colour={colours.navy} />
-      </Pressable>)}
-      <Text style={styles.chooseFoot}>Development preview / No live bookings</Text>
-    </ScrollView>
-  </SafeAreaView>;
-}
-
-function Brand({ large = false }: { large?: boolean }) {
-  return (
-    <View style={styles.brandRow} accessibilityLabel="CleanCall">
-      <View style={[styles.mark, large && styles.largeMark]}>
-        <Icon name="brand" size={large ? 38 : 30} colour={colours.aqua} />
-      </View>
-      <View>
-        <Text style={[styles.brand, large && styles.brandLight]}>
-          <Text style={{ color: colours.teal }}>Clean</Text>Call
-        </Text>
-        <Text style={[styles.brandSub, large && styles.brandSubLight]}>
-          A cleaner way to connect
-        </Text>
-      </View>
-    </View>
-  );
-}
-
-function Welcome({
-  role,
-  onBack,
-  onLogin,
-  onSignup,
-  onGuest,
-}: {
-  role: PreviewRole;
-  onBack: () => void;
-  onLogin: () => void;
-  onSignup: () => void;
-  onGuest: () => void;
-}) {
-  return (
-    <SafeAreaView style={styles.welcomeSafe}>
-      <StatusBar barStyle="light-content" backgroundColor={colours.navy} />
-      <ScrollView contentContainerStyle={styles.welcomeContent}>
-        <Pressable onPress={onBack} accessibilityRole="button" style={styles.entryBack}><Icon name="arrowLeft" colour={colours.white} /><Text style={styles.entryBackText}>Choose your journey</Text></Pressable>
-        <Brand large />
-        <View
-          style={styles.art}
-          accessible={false}
-          importantForAccessibility="no-hide-descendants"
-        >
-          <View style={styles.orbitOuter} />
-          <View style={styles.orbitInner} />
-          <View style={styles.artCard}>
-            <View style={styles.artIcon}>
-              <Icon name="spray" size={36} />
-            </View>
-            <View style={styles.artLines}>
-              <View style={styles.artLineLong} />
-              <View style={styles.artLineShort} />
-            </View>
-          </View>
-          <View style={styles.artChip}>
-            <Icon name="sparkle" size={26} colour={colours.navy} />
-          </View>
-        </View>
-        <View style={styles.welcomeCopy}>
-          <Text style={styles.kicker}>CLEAN SPACES. SIMPLE CONNECTIONS.</Text>
-          <Text accessibilityRole="header" style={styles.welcomeTitle}>
-            {role === "customer" ? "A fresh start." : "Your work. Your way."}
-          </Text>
-          <Text style={styles.welcomeDescription}>
-            {role === "customer" ? "Find an independent cleaner for your home or workplace. You choose who is right for you." : "Choose your rates, service areas and the work you accept. Start with your cleaner profile."}
-          </Text>
-        </View>
-        <View style={styles.welcomeActions}>
-          <Action
-            title={role === "customer" ? "Create a customer account" : "Create a cleaner account"}
-            onPress={onSignup}
-            variant="light"
-          />
-          <Action title={role === "customer" ? "Customer log in" : "Cleaner log in"} onPress={onLogin} variant="outlineLight" />
-          {role === "customer" && <Pressable
-            onPress={onGuest}
-            accessibilityRole="button"
-            style={styles.guest}
-          >
-            <Text style={styles.guestText}>Explore customer demo</Text>
-          </Pressable>}
-        </View>
-        <Text style={styles.welcomeFoot}>
-          DEVELOPMENT PREVIEW · NO LIVE BOOKINGS
-        </Text>
-      </ScrollView>
-    </SafeAreaView>
-  );
 }
 
 function AccountPage({
@@ -379,213 +273,11 @@ function Field({
     </View>
   );
 }
-function Action({
-  title,
-  onPress,
-  variant = "primary",
-}: {
-  title: string;
-  onPress: () => void;
-  variant?: "primary" | "light" | "outlineLight";
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.action,
-        variant === "light" && styles.actionLight,
-        variant === "outlineLight" && styles.actionOutline,
-        pressed && styles.pressed,
-      ]}
-    >
-      <Text
-        style={[
-          styles.actionText,
-          variant !== "outlineLight" && styles.actionTextDark,
-        ]}
-      >
-        {title}
-      </Text>
-      <Icon name="arrow" size={20} colour={variant === "outlineLight" ? colours.white : colours.navy} />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  chooseSafe: { flex: 1, backgroundColor: colours.white },
-  chooseContent: { flexGrow: 1, padding: 24, maxWidth: 560, width: '100%', alignSelf: 'center' },
-  chooseArtwork: { alignItems: 'center', paddingVertical: 24 },
-  chooseTitle: { fontFamily: 'Nunito_700Bold', fontSize: 40, lineHeight: 46, color: colours.navy, marginBottom: 12 },
-  chooseCopy: { color: colours.slate, fontSize: 15, lineHeight: 23, marginBottom: 24 },
-  journeyCard: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colours.teal, borderRadius: 20, padding: 18, minHeight: 116, marginBottom: 14 },
-  cleanerJourney: { backgroundColor: '#EAF6FD', borderWidth: 2, borderColor: colours.sky },
-  journeyIcon: { backgroundColor: '#FFFFFFB3', borderRadius: 14, padding: 10 },
-  journeyText: { flex: 1 },
-  journeyTitle: { fontFamily: 'Nunito_700Bold', color: colours.navy, fontSize: 20, marginBottom: 6 },
-  journeyCopy: { color: colours.navy, fontSize: 13, lineHeight: 19 },
-  chooseFoot: { color: colours.slate, textAlign: 'center', fontSize: 11, marginTop: 20 },
-  entryBack: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, marginBottom: 12 },
-  entryBackText: { color: colours.white, fontSize: 13 },
   roleBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 15, borderRadius: 12, backgroundColor: '#EAF6FD', marginBottom: 20 },
   roleBannerText: { flex: 1, color: colours.navy, fontFamily: 'Nunito_700Bold', fontWeight: '700', lineHeight: 20 },
   flex: { flex: 1 },
   safe: { flex: 1, backgroundColor: colours.mist },
-  welcomeSafe: { flex: 1, backgroundColor: colours.navy },
-  welcomeContent: {
-    flexGrow: 1,
-    paddingHorizontal: 28,
-    paddingVertical: 28,
-    maxWidth: 560,
-    width: "100%",
-    alignSelf: "center",
-  },
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    flexShrink: 1,
-  },
-  mark: {
-    width: 42,
-    height: 42,
-    borderRadius: 13,
-    backgroundColor: colours.navy,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  largeMark: {
-    backgroundColor: "#23466a",
-    width: 54,
-    height: 54,
-    borderRadius: 16,
-  },
-  brand: {
-    color: colours.navy,
-    fontSize: 21,
-    fontFamily: 'Nunito_700Bold', fontWeight: '700',
-    letterSpacing: -0.7,
-  },
-  brandLight: { color: colours.white, fontSize: 25 },
-  brandSub: { color: colours.slate, fontSize: 10, marginTop: 2 },
-  brandSubLight: { color: "#c7dce7" },
-  art: {
-    height: 180,
-    justifyContent: "center",
-    alignItems: "center",
-    overflow: "hidden",
-    marginVertical: 10,
-  },
-  orbitOuter: {
-    position: "absolute",
-    width: 176,
-    height: 176,
-    borderColor: "#315676",
-    borderWidth: 1,
-    borderRadius: 118,
-  },
-  orbitInner: {
-    position: "absolute",
-    width: 140,
-    height: 140,
-    borderColor: "#315676",
-    borderWidth: 1,
-    borderRadius: 92,
-  },
-  artCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    width: 206,
-    height: 86,
-    padding: 15,
-    borderRadius: 20,
-    backgroundColor: "#ffffff",
-    transform: [{ rotate: "-8deg" }],
-  },
-  artIcon: {
-    width: 50,
-    height: 50,
-    borderRadius: 15,
-    backgroundColor: "#dbf4ee",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  artLines: { flex: 1, gap: 9 },
-  artLineLong: {
-    height: 9,
-    borderRadius: 5,
-    backgroundColor: "#22496b",
-    width: "93%",
-  },
-  artLineShort: {
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: "#b7d9df",
-    width: "65%",
-  },
-  artChip: {
-    position: "absolute",
-    right: "13%",
-    top: 37,
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: colours.teal,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  welcomeCopy: { marginBottom: 28 },
-  kicker: {
-    color: colours.aqua,
-    letterSpacing: 1.8,
-    fontSize: 11,
-    fontFamily: 'Nunito_700Bold', fontWeight: '700',
-    marginBottom: 12,
-  },
-  welcomeTitle: {
-    fontSize: 40,
-    lineHeight: 47,
-    letterSpacing: -2,
-    color: colours.white,
-    fontFamily: 'Nunito_700Bold', fontWeight: '700',
-    marginBottom: 14,
-  },
-  welcomeDescription: { color: "#d1e4ef", fontSize: 16, lineHeight: 25 },
-  welcomeActions: { gap: 12, marginTop: "auto" },
-  action: {
-    flexDirection: "row",
-    gap: 10,
-    minHeight: 55,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 15,
-    borderRadius: 14,
-    backgroundColor: colours.teal,
-  },
-  actionLight: { backgroundColor: colours.teal },
-  actionOutline: {
-    backgroundColor: "transparent",
-    borderWidth: 1,
-    borderColor: "#87a8bd",
-  },
-  actionText: { fontSize: 15, fontFamily: 'Nunito_700Bold', fontWeight: '700', color: colours.white },
-  actionTextDark: { color: colours.navy },
-  pressed: { opacity: 0.75 },
-  guest: { minHeight: 48, justifyContent: "center", alignItems: "center" },
-  guestText: {
-    color: "#c7dce7",
-    fontFamily: 'Nunito_700Bold', fontWeight: '700',
-    fontSize: 13,
-    textDecorationLine: "underline",
-  },
-  welcomeFoot: {
-    color: "#a8c3d6",
-    fontSize: 10,
-    letterSpacing: 0.9,
-    textAlign: "center",
-    marginTop: 15,
-  },
   accountContent: {
     paddingHorizontal: 22,
     paddingVertical: 22,
@@ -608,7 +300,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  backText: { fontSize: 31, color: colours.navy, lineHeight: 35 },
   demoPill: {
     marginLeft: "auto",
     backgroundColor: "#fff1d9",
@@ -637,25 +328,6 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: 22,
   },
-  roles: { flexDirection: "row", gap: 10, marginBottom: 19 },
-  role: {
-    flex: 1,
-    padding: 13,
-    minHeight: 68,
-    borderRadius: 14,
-    borderColor: colours.border,
-    borderWidth: 1,
-    backgroundColor: colours.white,
-  },
-  roleSelected: {
-    borderColor: colours.teal,
-    borderWidth: 2,
-    padding: 12,
-    backgroundColor: "#e5f5f2",
-  },
-  roleText: { color: colours.navy, fontSize: 13, fontFamily: 'Nunito_700Bold', fontWeight: '700' },
-  roleSelectedText: { color: "#075e61" },
-  roleCaption: { fontSize: 11, marginTop: 5, color: colours.slate },
   form: {
     backgroundColor: colours.white,
     padding: 17,
