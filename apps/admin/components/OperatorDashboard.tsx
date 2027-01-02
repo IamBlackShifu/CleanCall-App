@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import { Icon } from './Icon';
+import { OperationsPreview } from './OperationsPreview';
 import { CleanerProfileDetails } from './CleanerProfileDetails';
 import type { CleanerSearchResponse } from '@cleancall/contracts';
 
 type Props = { initialData: CleanerSearchResponse | null; error: string | null };
 
-const navigation = ['Overview', 'Cleaners', 'Bookings', 'Verification', 'Payments', 'Settings'] as const;
+const navigation = ['Overview', 'Cleaners', 'Bookings', 'Verification', 'Payments', 'Support', 'Audit', 'Settings'] as const;
 type Section = typeof navigation[number];
 
 export function OperatorDashboard({ initialData, error }: Props) {
@@ -30,7 +31,7 @@ export function OperatorDashboard({ initialData, error }: Props) {
           {navigation.map((name) =>
             <button type="button" key={name} onClick={() => setSection(name)} aria-current={section === name ? 'page' : undefined} className={section === name ? 'nav-item active' : 'nav-item'}>
               <span className="nav-icon"><Icon name={name} /></span>{name}
-              {name !== 'Overview' && name !== 'Cleaners' && <span className="soon" aria-label="Not yet implemented">SOON</span>}
+              {name !== 'Overview' && name !== 'Cleaners' && <span className="soon" aria-label="Design preview">PREVIEW</span>}
             </button>
           )}
         </nav>
@@ -59,7 +60,8 @@ export function OperatorDashboard({ initialData, error }: Props) {
                 <div className="table-scroll"><table><thead><tr><th scope="col">PROFILE</th><th scope="col">COVERAGE</th><th scope="col">HOURLY RATE</th><th scope="col">STATUS</th></tr></thead><tbody>{visible.map((cleaner) => <tr key={cleaner.id}><td><div className="profile-cell"><span className="initial">{cleaner.displayName[0]}</span><div><CleanerProfileDetails cleaner={cleaner} /><small>{cleaner.headline}</small></div></div></td><td>{cleaner.serviceAreas.join(', ')}</td><td><strong>£{(cleaner.hourlyRatePence / 100).toFixed(2)}</strong></td><td><span className="sample-pill">Sample only</span></td></tr>)}{visible.length === 0 && <tr><td colSpan={4} className="empty">No sample profiles match this filter.</td></tr>}</tbody></table></div>
               </section>
             </>
-          ) : <section className="empty-feature"><div className="feature-symbol"><Icon name={section} /></div><h2>{section} is planned for a later milestone</h2><p>We are building the engineering foundation first. No live financial, customer or verification records exist here.</p><button type="button" onClick={() => setSection('Overview')}>Back to overview</button></section>}
+          ) : null}
+          <div hidden={section === 'Overview' || section === 'Cleaners'}><OperationsPreview section={section === 'Overview' || section === 'Cleaners' ? 'Bookings' : section} /></div>
           <footer>© 2026 CleanCall · Built with privacy and independent cleaners in mind · Development preview</footer>
         </div>
       </main>

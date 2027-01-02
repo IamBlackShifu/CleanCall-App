@@ -1,9 +1,9 @@
 import { brandLayers, iconPaths, type IconName as SharedIconName } from '@cleancall/design';
 
-type IconName = 'Overview' | 'Cleaners' | 'Bookings' | 'Verification' | 'Payments' | 'Settings' | 'sparkle' | 'brand' | 'home' | 'office' | 'search';
+type IconName = 'Overview' | 'Cleaners' | 'Bookings' | 'Verification' | 'Payments' | 'Settings' | 'Support' | 'Audit' | 'sparkle' | 'brand' | 'home' | 'office' | 'search';
 const names: Record<IconName, SharedIconName> = {
   Overview: 'overview', Cleaners: 'spray', Bookings: 'calendar', Verification: 'review',
-  Payments: 'payments', Settings: 'settings', sparkle: 'sparkle', brand: 'brand', home: 'home', office: 'office', search: 'search'
+  Payments: 'payments', Settings: 'settings', Support: 'info', Audit: 'review', sparkle: 'sparkle', brand: 'brand', home: 'home', office: 'office', search: 'search'
 };
 /** Decorative icons accompany visible labels; a review icon is not verification evidence. */
 export function Icon({ name }: { name: IconName }) {
