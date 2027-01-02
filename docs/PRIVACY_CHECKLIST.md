@@ -14,3 +14,10 @@ Synthetic-only development checkpoint, 30 December 2026. This checklist is not l
 - [ ] Verify account deletion/export, backup retention and incident response before pilot.
 
 Owner and relevant privacy/legal reviewers must review real-data implementation before integration.
+
+## UI-first workspaces - 2 January 2027
+
+- New profiles, request dates, messages and cases are fictional fixtures. Shortlists, preferences and simulated responses are not stored or transmitted.
+- New chat/support use fixed replies/topics. No address, payment or identity-document collection is added. The sample discovery filter accepts text locally; no analytics/logging is added.
+- Real profile editing, addresses, messages, evidence and support submissions remain blocked on identity/permissions, purpose/retention decisions and reviewed notices.
+- Browser screenshots are labelled product-web; there is no native-device evidence for this revision.

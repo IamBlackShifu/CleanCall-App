@@ -10,15 +10,32 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.cleancall.demo"
+      "package": "com.cleancall.demo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png",
+        "backgroundColor": "#FFFFFF"
+      }
     },
     "experiments": {
       "tsconfigPaths": true
     },
-    "splash": {
-      "image": "./assets/splash-mark.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#102d4e"
-    }
+    "icon": "./assets/icon.png",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/splash-mark.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#FFFFFF",
+            "image": "./assets/splash-mark.png"
+          }
+        }
+      ],
+      "expo-font"
+    ]
   }
 }

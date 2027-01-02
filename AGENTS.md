@@ -7,6 +7,7 @@ README.md and the documents under docs/. Use the actual repository state as trut
 
 ## Delivery
 - Prefer small vertical slices, unit/integration tests, documentation and intentional Git commit messages.
+- Capture screenshots during UI testing and store them in docs/screenshots. Name them by feature, platform and state; distinguish design previews from actual native launch evidence. Never include private notifications, credentials or real customer data.
 - Branches: feat/*, fix/*, docs/*, chore/*.
 - Never overwrite unrelated files, force-push, auto-merge, deploy, spend money or publish without explicit authorization.
 - For changes affecting real payments, personal data, vetting, production infrastructure or legal terms: document the risk and secure owner/relevant specialist review.

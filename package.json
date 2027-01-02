@@ -23,14 +23,16 @@
     "db:migrate": "npm run migrate:dev -w @cleancall/database",
     "db:generate": "npm run generate -w @cleancall/database",
     "format": "prettier --write .",
-    "db:seed:demo": "npm run seed:demo -w @cleancall/database"
+    "db:seed:demo": "npm run seed:demo -w @cleancall/database",
+    "assets:brand": "node --import tsx scripts/generate-brand-assets.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.0",
     "eslint": "^9.30.0",
     "prettier": "^3.6.0",
+    "sharp": "0.35.6",
+    "tsx": "^4.20.0",
     "typescript": "^5.9.0",
-    "typescript-eslint": "^8.35.0",
-    "tsx": "^4.20.0"
+    "typescript-eslint": "^8.35.0"
   }
 }

@@ -1,18 +1,21 @@
-﻿# CleanCall visual direction
+# CleanCall visual direction - 1 January 2027
 
-Provisional implementation for owner visual review. Intended for UK domestic and commercial cleaning; this is a brand direction, not an industry certification.
+Owner-specified palette: Bright Teal #00C2C2, Sky Blue #29A3E3, Dark Navy #0E3B66 and Crisp White #FFFFFF. Mist and slate are neutral supporting colours; amber/red retain explicit pending/error meanings. Navy text is used on bright teal actions; bright accents are not small body text on white.
 
-- Navy #102D4E: brand, navigation, headings and corporate structure.
-- Teal #08777B: primary actions and interactive accents.
-- Aqua #83DDD2: decorative highlights on navy.
-- White and mist #F3F7FA: clean surfaces with generous spacing.
-- Slate #526879: supporting copy on light surfaces.
-- Amber: sample/pending notices. Red: errors. Status always includes text.
+Headings use Nunito Bold 700. Mobile bundles @expo-google-fonts/nunito through expo-font. The dashboard self-hosts the same static 700 font with next/font/local, with its SIL Open Font License alongside the asset. Neither client requests Google Fonts at runtime. Body copy uses a system sans-serif stack. Keep British English, GBP and UK postcode labels.
 
-Use consistent outline icons with rounded caps, 24px view boxes and visible text labels. Sparkle represents cleaning; people, calendar, card and sliders represent their respective dashboard sections. A shield in navigation identifies the verification section only and does not certify a cleaner.
+The shared vector mark adapts the owner's supplied pin/drop/sparkle reference. It is a code-native adaptation, not a claim of pixel-identical tracing of the supplied image. Teal/sky layers, white droplet outline and sparkle are shared by mobile, admin, favicon and generated launcher/splash assets. Monochrome launcher artwork uses the pin silhouette. Native splash is now white with the colour mark; older navy/C-mark screenshots are historical evidence.
 
-Use system sans-serif typography, clear hierarchy, British English, GBP prices and UK postcode labels. Avoid flag motifs, unsupported eco claims, certification badges and emoji navigation. Keep demo status visible. Both domestic and office use should feel welcome without implying services are live.
+Rounded outline task icons retain visible text labels. The cleaner role uses a spray bottle; customer contexts use home/office. Review icons never imply completed vetting. Initials identify fictional people.
 
-Implemented in mobile colours and dashboard colours/icons. Mobile retains text-first controls; a native icon system and device visual QA remain follow-up work. No external fonts or icon dependencies added.
+One app has separate customer and cleaner entry, account and workspace journeys. An account form retains the selected journey; switching journeys requires returning to the chooser. This is navigation isolation, not server authorization. See ROLE_JOURNEYS.md.
 
-Validation: git diff --check passed. Browser/device visual checks and full build remain pending dependency installation.
+Capture actual UI testing screenshots in docs/screenshots. Exclude private notifications and real personal data. Distinguish native launch evidence from composition previews and record untested platforms explicitly.
+
+## Onboarding layout revision
+
+The January light-surface refactor supersedes the earlier chooser/entry layout. Shared tokens and components remove the duplicate mark, tighten spacing, align controls and standardize the footer without changing the route reducer. See [onboarding polish and current screenshots](ONBOARDING_POLISH.md).
+
+## Full product preview - 2 January 2027
+
+Customer and cleaner workspaces now share the onboarding palette, heading face, control geometry and safe-area footer. Role-specific bottom tabs and a reversible detail stack lead to explicit sample screens. Admin operational panels share the same surface/contrast vocabulary. See [screen inventory and wiring plan](PRODUCT_SCREENS.md); all product-web screenshots are browser renders of actual UI components, not native device captures.

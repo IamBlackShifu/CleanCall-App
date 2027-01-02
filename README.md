@@ -1,6 +1,6 @@
 # CleanCall — UK cleaning marketplace
 
-**Status: Milestone 1 engineering foundation (demo only).** This repository now includes source code for a mobile preview, operator dashboard, test-mode API, shared contracts and a proposed PostgreSQL schema. There is no functioning booking or payment product yet.
+**Status: Engineering foundation and M2 interface previews (synthetic demo only).** This repository now includes source code for a mobile preview, operator dashboard, test-mode API, shared contracts and a proposed PostgreSQL schema. There is no functioning booking or payment product yet.
 
 CleanCall aims to connect customers with independent UK cleaners. Cleaners choose their own prices, availability and which bookings to accept; customers select a cleaner. The product intends to act as an intermediary, subject to UK employment, consumer, tax, payment and privacy review.
 
@@ -8,9 +8,10 @@ CleanCall aims to connect customers with independent UK cleaners. Cleaners choos
 
 | Path | Purpose |
 | --- | --- |
-| apps/mobile | Expo React Native app, customer discovery and session-only cleaner onboarding rehearsal |
+| apps/mobile | Expo React Native app, welcome/account previews, discovery and session-only cleaner onboarding |
 | apps/admin | Next.js operator dashboard, synthetic example profiles with expandable read-only details |
 | apps/api | NestJS API, health endpoint and postcode-filtered demo profiles |
+| packages/design | Shared cleaning icon paths, brand colours and reproducible launch assets |
 | packages/contracts | Shared TypeScript demo contracts, postcode validation and tests |
 | packages/database | PostgreSQL/Prisma profile schema and initial migration |
 | docs | Scope, roadmap, architecture, implementation prompts, decisions and local setup |
@@ -50,3 +51,9 @@ Demo clients validate response shapes before rendering; see [response validation
 Current implementation, verification and next milestones: [Development status](docs/DEVELOPMENT_STATUS.md).
 
 Cleaner onboarding UX rehearsal (session-only, fictional identity): [Onboarding preview](docs/ONBOARDING_PREVIEW.md).
+
+Cleaning icons, native launch assets and visual QA: [Brand and launch screen](docs/BRAND_LAUNCH.md). Test screenshots live in [docs/screenshots](docs/screenshots).
+
+Customer and cleaner journeys: [role separation](docs/ROLE_JOURNEYS.md). The 1 January design revision uses the owner's teal/sky/navy/white palette, Nunito 700 headings and a pin/drop/sparkle vector mark. Role separation is currently a demo navigation boundary; real server authorization remains pending.
+
+UI-first product workspace expansion (2 January): [screen inventory, navigation and pending wiring](docs/PRODUCT_SCREENS.md). The mobile client now supports Expo web for device-free review. These screens use session-only fixtures; they do not implement real bookings, messaging, payments or verification.

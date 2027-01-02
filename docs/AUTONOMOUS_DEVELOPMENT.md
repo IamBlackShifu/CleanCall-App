@@ -27,4 +27,4 @@ Daily development is configured for 06:00 Africa/Harare, with a one-hour instruc
 
 The owner's 30 December 2026 instruction authorizes merging the existing feature backlog into develop after verification. This exception does not authorize future autonomous merges, releases to main or deployment.
 
-Live schedule check on 30 December: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
+Live schedule check on 1 January 2027: the 06:00 Africa/Harare task is paused. Its latest run is recorded completed but exposes no readable result and requires user action. Do not assume tomorrow will run until the task is resumed and its action requirement resolved. The agent did not change its enabled state.
