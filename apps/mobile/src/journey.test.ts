@@ -29,3 +29,12 @@ test('changing journeys requires leaving the selected entry', () => {
   assert.deepEqual(choose, initialJourney);
   assert.deepEqual(reduce(choose, { type: 'choose', role: 'customer' }), { screen: 'entry', role: 'customer' });
 });
+
+test('recovery returns to the same role login and cannot grant workspace entry', () => {
+ for (const role of ['customer', 'cleaner'] as const) {
+  const recovery = reduce({ screen: 'login', role }, { type: 'recovery' });
+  assert.deepEqual(recovery, { screen: 'recovery', role });
+  assert.deepEqual(reduce(recovery, { type: 'enter' }), recovery);
+  assert.deepEqual(reduce(recovery, { type: 'back' }), { screen: 'login', role });
+ }
+});

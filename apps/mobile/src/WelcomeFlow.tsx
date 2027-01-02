@@ -12,13 +12,12 @@ import {
   TextInput,
   View,
 } from "react-native";
-import App from "../App";
+import { ProductWorkspace } from "./product/ProductWorkspace";
 import { useFonts } from 'expo-font';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
-import { CleanerWorkspace } from './CleanerWorkspace';
 import { initialJourney, journeyReducer } from './journey';
 import { Icon } from "./Icon";
-import { Action, Brand } from "./onboarding/Primitives";
+import { Action, Brand, OnboardingScreen } from "./onboarding/Primitives";
 import { ChooseJourney, Welcome } from "./onboarding/Screens";
 import { colours as brandColours } from "@cleancall/design";
 import {
@@ -30,6 +29,8 @@ import {
   sampleAccount,
   validateAccountPreview,
 } from "./account-preview";
+
+import { Card, Copy, Heading, Notice } from "./product/UI";
 
 const colours = { ...brandColours, border: "#dce7eb", white: "#ffffff" };
 
@@ -49,9 +50,10 @@ function WelcomeRoutes() {
     return () => subscription.remove();
   }, [journey.screen]);
   if (journey.screen === 'choose') return <ChooseJourney onChoose={role => dispatch({ type: 'choose', role })} />;
-  if (journey.screen === 'workspace') return journey.role === 'customer' ? <App onExit={back} /> : <CleanerWorkspace onExit={back} />;
+  if (journey.screen === 'workspace') return <ProductWorkspace key={journey.role} role={journey.role} onExit={back} />;
+  if (journey.screen === 'recovery') return <OnboardingScreen onBack={back} backLabel="Back to log in"><View style={{ gap: 16 }}><Heading eyebrow={`${journey.role.toUpperCase()} ACCOUNT`} title="Find your way back."/><Card><Copy strong>Password recovery preview</Copy><Copy>A secure recovery flow will use the selected identity provider. No email is sent and no password is changed here.</Copy></Card><Notice>Do not enter real credentials into this preview. Recovery links, expiry and abuse protection are pending backend work.</Notice><Action title="Return to log in" onPress={back} /></View></OnboardingScreen>;
   if (journey.screen === 'entry') return <Welcome role={journey.role} onBack={back} onLogin={() => dispatch({ type: 'account', screen: 'login' })} onSignup={() => dispatch({ type: 'account', screen: 'signup' })} onGuest={() => dispatch({ type: 'guest' })} />;
-  return <AccountPage key={`${journey.role}-${journey.screen}`} role={journey.role} screen={journey.screen} onBack={back} onSwitch={() => dispatch({ type: 'account', screen: journey.screen === 'login' ? 'signup' : 'login' })} onContinue={() => dispatch({ type: 'enter' })} />;
+  return <AccountPage key={`${journey.role}-${journey.screen}`} role={journey.role} screen={journey.screen} onBack={back} onSwitch={() => dispatch({ type: 'account', screen: journey.screen === 'login' ? 'signup' : 'login' })} onContinue={() => dispatch({ type: 'enter' })} onRecover={() => dispatch({ type: 'recovery' })} />;
 }
 
 function AccountPage({
@@ -60,12 +62,14 @@ function AccountPage({
   onBack,
   onSwitch,
   onContinue,
+  onRecover,
 }: {
   role: PreviewRole;
   screen: AccountScreen;
   onBack: () => void;
   onSwitch: () => void;
   onContinue: (role: PreviewRole) => void;
+  onRecover: () => void;
 }) {
   const signup = screen === "signup";
   const [fields, setFields] = useState<AccountFields>({
@@ -194,10 +198,7 @@ function AccountPage({
               onPress={submit}
             />
             {!signup && (
-              <Text style={styles.recovery}>
-                Password recovery will be available when real accounts are
-                enabled.
-              </Text>
+              <Action title="Password recovery preview" variant="tertiary" onPress={onRecover} />
             )}
           </View>
           <View style={styles.switchRow}>

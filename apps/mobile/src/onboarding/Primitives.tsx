@@ -45,9 +45,11 @@ export function PreviewFooter() {
 export function OnboardingScreen({
   children,
   onBack,
+  backLabel = "Choose your journey",
 }: {
   children: ReactNode;
   onBack?: () => void;
+  backLabel?: string;
 }) {
   return (
     <SafeAreaView style={styles.screen}>
@@ -61,7 +63,7 @@ export function OnboardingScreen({
         {onBack && (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Choose your journey"
+            accessibilityLabel={backLabel}
             onPress={onBack}
             style={({ pressed }) => [
               styles.back,
@@ -69,7 +71,7 @@ export function OnboardingScreen({
             ]}
           >
             <Icon name="arrowLeft" size={20} />
-            <Text style={styles.backText}>Choose your journey</Text>
+            <Text style={styles.backText}>{backLabel}</Text>
           </Pressable>
         )}
         {children}
