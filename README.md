@@ -55,3 +55,5 @@ Cleaner onboarding UX rehearsal (session-only, fictional identity): [Onboarding 
 Cleaning icons, native launch assets and visual QA: [Brand and launch screen](docs/BRAND_LAUNCH.md). Test screenshots live in [docs/screenshots](docs/screenshots).
 
 Customer and cleaner journeys: [role separation](docs/ROLE_JOURNEYS.md). The 1 January design revision uses the owner's teal/sky/navy/white palette, Nunito 700 headings and a pin/drop/sparkle vector mark. Role separation is currently a demo navigation boundary; real server authorization remains pending.
+
+UI-first product workspace expansion (2 January): [screen inventory, navigation and pending wiring](docs/PRODUCT_SCREENS.md). The mobile client now supports Expo web for device-free review. These screens use session-only fixtures; they do not implement real bookings, messaging, payments or verification.

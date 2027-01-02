@@ -15,3 +15,7 @@ Capture actual UI testing screenshots in docs/screenshots. Exclude private notif
 ## Onboarding layout revision
 
 The January light-surface refactor supersedes the earlier chooser/entry layout. Shared tokens and components remove the duplicate mark, tighten spacing, align controls and standardize the footer without changing the route reducer. See [onboarding polish and current screenshots](ONBOARDING_POLISH.md).
+
+## Full product preview - 2 January 2027
+
+Customer and cleaner workspaces now share the onboarding palette, heading face, control geometry and safe-area footer. Role-specific bottom tabs and a reversible detail stack lead to explicit sample screens. Admin operational panels share the same surface/contrast vocabulary. See [screen inventory and wiring plan](PRODUCT_SCREENS.md); all product-web screenshots are browser renders of actual UI components, not native device captures.

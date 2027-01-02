@@ -16,3 +16,7 @@ No payment or production identity boundary exists yet. Add authentication/sessio
 ## Role-specific demo UI - 1 January 2027
 
 Customer and cleaner navigation are isolated and cleaner screens do not mount discovery. This is not an authorization control: role choice remains client-controlled and the synthetic API remains callable. Before real data, require authenticated server role/ownership checks independent of the chosen screen. Nunito is bundled/self-hosted, with no runtime Google Fonts requests.
+
+## UI-first workspaces - 2 January 2027
+
+New screens use fixed fictional records and session state. Role navigation allowlists are presentation only, not access control. Request acknowledgements, cleaner responses and operator notes do not cross into the API, payments or discovery. Fixed chat replies and support topics avoid collecting sensitive free text; evidence, card and bank inputs are unavailable. The existing demo API search remains separately reachable. Before wiring: authenticate and authorize each resource/action, prevent request replay/double booking, minimise locations, protect messages/evidence, and make operator audit durable and attributable. Local simulation activity is explicitly not a security audit log.

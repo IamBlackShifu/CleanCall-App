@@ -27,3 +27,7 @@
 
 ## Rule
 Close decisions with dated ADRs, a responsible approver and evidence. Do not quietly substitute AI-generated assumptions for owner or specialist approval.
+
+## UI-first delivery direction - 2 January 2027
+
+Owner requested broad screen/navigation progress before backend wiring. Implemented in the existing UI draft for review; see [ADR 0002](adr/0002-ui-first-role-workspaces.md) and [screen inventory](PRODUCT_SCREENS.md). This does not close legal, provider, payment or production decisions above.

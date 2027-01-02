@@ -46,3 +46,7 @@ Owner review, real authentication/server permissions, persisted profiles/mock re
 ## Onboarding layout revision
 
 The January light-surface refactor supersedes the earlier chooser/entry layout. Shared tokens and components remove the duplicate mark, tighten spacing, align controls and standardize the footer without changing the route reducer. See [onboarding polish and current screenshots](ONBOARDING_POLISH.md).
+
+## Workspace expansion - 2 January 2027
+
+Workspace entry now opens role-specific tabs and reversible detail navigation. The original API customer search remains reachable from Discover; the existing cleaner profile editor remains reachable from Today/Account. Recovery retains the login role. See [current screen inventory, navigation and evidence](PRODUCT_SCREENS.md). Earlier native screenshots are historical; this expansion was verified in Expo web with no phone connected.
